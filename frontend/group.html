@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Walking Bugs – PlanTogether</title>
+  <link rel="stylesheet" href="generated-styles/style.css" />
+</head>
+
+<body>
+  <div class="app">
+    <aside class="sidebar stack">
+      <a class="row gap-3" href="index.html">
+        <span class="tile tone-solid" aria-hidden="true">P</span>
+        <span class="text-bold">PlanTogether</span>
+      </a>
+
+      <nav class="stack gap-2" aria-label="Workspace">
+        <h2 class="text-label nav-title">Your workspace</h2>
+
+        <ul>
+          <li>
+            <a class="row gap-3 item" href="index.html">
+              <span class="tile size-sm tone-plain text-muted" aria-hidden="true">⌂</span>
+              Home
+            </a>
+          </li>
+
+          <li>
+            <a class="row gap-3 item" href="invitations.html">
+              <span class="tile size-sm tone-plain text-muted" aria-hidden="true">✉</span>
+              My Invitations
+              <span class="badge ml-auto">3</span>
+            </a>
+          </li>
+
+          <li>
+            <a class="row gap-3 item" href="events.html">
+              <span class="tile size-sm tone-plain text-muted" aria-hidden="true">▦</span>
+              My Events
+            </a>
+          </li>
+
+          <li>
+            <a class="row gap-3 item" href="tasks.html">
+              <span class="tile size-sm tone-plain text-muted" aria-hidden="true">✓</span>
+              My Tasks
+              <span class="badge ml-auto">3</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <nav class="stack gap-2" aria-label="Groups">
+        <div class="row row-between nav-title">
+          <h2 class="text-label">Your groups</h2>
+        </div>
+
+        <ul>
+          <li>
+            <a class="row gap-3 item is-active" href="group.html">
+              <span class="tile size-sm text-xs text-bold text-muted" aria-hidden="true">W</span>
+              Walking Bugs
+              <span class="dot ml-auto"></span>
+            </a>
+          </li>
+
+          <li>
+            <a class="row gap-3 item" href="#">
+              <span class="tile size-sm text-xs text-bold text-muted" aria-hidden="true">C</span>
+              Chaos Troup
+            </a>
+          </li>
+
+          <li>
+            <a class="row gap-3 item" href="#">
+              <span class="tile size-sm text-xs text-bold text-muted" aria-hidden="true">B</span>
+              ByteSquad
+            </a>
+          </li>
+
+          <li>
+            <a class="row gap-3 item" href="#">
+              <span class="tile size-sm text-xs text-bold text-muted" aria-hidden="true">G</span>
+              GTA VI Delayers
+            </a>
+          </li>
+        </ul>
+
+        <a class="item text-sm" href="#">+ Create group</a>
+      </nav>
+
+      <div class="row gap-3 border-top mt-auto sidebar-user">
+        <span class="tile avatar" aria-hidden="true">U</span>
+
+        <span class="stack gap-0">
+          <strong>User Name</strong>
+          <span class="text-meta">Personal account</span>
+        </span>
+      </div>
+    </aside>
+
+    <div class="main-col">
+      <header class="topbar row row-between">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <ol class="row row-wrap gap-2">
+            <li><a class="link" href="index.html">Workspace</a></li>
+            <li><span class="text-bold">Walking Bugs</span></li>
+          </ol>
+        </nav>
+
+        <div class="row text-meta">
+          <time datetime="2026-06-18">Thursday, June 18, 2026</time>
+
+          <button
+            class="btn btn-icon size-md text-muted"
+            type="button"
+            aria-label="Notifications"
+          >
+            <svg
+              class="icon"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path d="M18 9a6 6 0 0 0-12 0v4l-2 3h16l-2-3z" />
+              <path d="M10 19a2 2 0 0 0 4 0" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="stack">
+        <header class="row row-between row-bottom row-collapse">
+          <div class="stack gap-1">
+            <p class="text-meta">Your shared space</p>
+            <h1 class="text-2xl">Walking Bugs</h1>
+          </div>
+
+          <div class="row gap-3">
+            <ul
+              class="row gap-0 avatar-stack"
+              aria-label="Members: Alex, Jamie, Taylor, Morgan, Sam"
+            >
+              <li class="tile avatar" aria-hidden="true">A</li>
+              <li class="tile avatar" aria-hidden="true">J</li>
+              <li class="tile avatar" aria-hidden="true">T</li>
+              <li class="tile avatar" aria-hidden="true">M</li>
+              <li class="tile avatar" aria-hidden="true">S</li>
+            </ul>
+
+            <a class="btn" href="#">Invite members</a>
+
+            <button
+              class="btn btn-icon"
+              type="button"
+              aria-label="More options"
+            >
+              ⋯
+            </button>
+          </div>
+        </header>
+
+        <div class="grid grid-2 items-start">
+          <section class="card stack gap-4" aria-labelledby="chat-title">
+            <div class="row row-between row-baseline">
+              <h2 class="text-lg" id="chat-title">Group conversation</h2>
+              <span class="text-muted">5 members</span>
+            </div>
+
+            <p class="text-meta text-center">Today, June 18</p>
+
+            <ol class="stack gap-4">
+              <li class="row row-top gap-3">
+                <span class="tile avatar" aria-hidden="true">J</span>
+
+                <div class="stack gap-1">
+                  <div class="row row-baseline gap-2">
+                    <strong class="text-sm">Jamie</strong>
+                    <time class="text-xs text-muted" datetime="10:12">10:12 AM</time>
+                  </div>
+
+                  <p class="msg-bubble">
+                    Hey everyone! Who’s up for the Riverside trail this
+                    Sunday? Coffee afterwards, obviously.
+                  </p>
+                </div>
+              </li>
+
+              <li class="row row-top gap-3">
+                <span class="tile avatar" aria-hidden="true">T</span>
+
+                <div class="stack gap-1">
+                  <div class="row row-baseline gap-2">
+                    <strong class="text-sm">Taylor</strong>
+                    <time class="text-xs text-muted" datetime="10:16">10:16 AM</time>
+                  </div>
+
+                  <p class="msg-bubble">
+                    Count me in! The weather is looking so good.
+                  </p>
+                </div>
+              </li>
+
+              <li class="row row-top gap-3">
+                <span class="tile avatar" aria-hidden="true">M</span>
+
+                <div class="stack gap-1">
+                  <div class="row row-baseline gap-2">
+                    <strong class="text-sm">Morgan</strong>
+                    <time class="text-xs text-muted" datetime="10:20">10:20 AM</time>
+                  </div>
+
+                  <p class="msg-bubble">
+                    Love this. I added the trail route to our tasks. It’s
+                    about 5 miles, nice and easy.
+                  </p>
+                </div>
+              </li>
+
+              <li class="row row-top gap-3">
+                <span class="tile avatar" aria-hidden="true">A</span>
+
+                <div class="stack gap-1">
+                  <div class="row row-baseline gap-2">
+                    <strong class="text-sm">Alex</strong>
+                    <time class="text-xs text-muted" datetime="10:24">10:24 AM</time>
+                  </div>
+
+                  <p class="msg-bubble">
+                    I’ll find us a good coffee spot nearby. This is going to
+                    be a good one.
+                  </p>
+                </div>
+              </li>
+
+              <li class="row row-top gap-3">
+                <span class="tile avatar" aria-hidden="true">S</span>
+
+                <div class="stack gap-1">
+                  <div class="row row-baseline gap-2">
+                    <strong class="text-sm">Sam</strong>
+                    <time class="text-xs text-muted" datetime="10:28">10:28 AM</time>
+                  </div>
+
+                  <p class="msg-bubble">
+                    Anyone up for a longer route? I can bring my camera!
+                  </p>
+                </div>
+              </li>
+            </ol>
+
+            <form class="row gap-2" action="#">
+              <input
+                class="input grow"
+                type="text"
+                id="group-message"
+                placeholder="Message Walking Bugs…"
+              />
+
+              <button class="btn" type="button">Send ↗</button>
+            </form>
+          </section>
+
+          <div class="stack">
+            <section class="card" aria-labelledby="poll-title">
+              <div class="card__header card__header--with-actions">
+                <h2 class="card__title" id="poll-title">Time suggestions</h2>
+                <a class="btn btn--primary" href="#">Create poll</a>
+              </div>
+              
+              <div class="card__body">
+                <ul class="list">
+                  <li class="list-item">
+                    <span class="list-item__leading">Active poll</span>
+    
+                    <div class="list-item__body">
+                      <h3 class="list-item__title">Vacation</h3>
+                      <p class="list-item__subtitle">4 of 5 friends responded · July 10 is looking good</p>
+                    </div>
+  
+                    <a class="btn" href="availability.html">Compare availability ↗</a>
+                  </li>
+                </ul>
+              </div>
+            </section>
+
+            <section class="card stack gap-4" aria-labelledby="events-title">
+              <div class="row row-between row-baseline">
+                <h2 class="row gap-2 text-lg" id="events-title">
+                  Group events
+                  <span class="badge">4</span>
+                </h2>
+
+                <a class="btn btn--primary" href="#">Create event</a>
+              </div>
+
+              <ul class="scroll-list">
+                <li>
+                  <a class="row item is-active" href="group.html">
+                    <time
+                      class="tile size-xl"
+                      datetime="2026-06-21"
+                    >
+                      <span class="text-xs text-muted">Jun</span>
+                      <span class="text-xl text-bold">21</span>
+                    </time>
+
+                    <div class="stack gap-0 grow">
+                      <h3>Sunday trail &amp; coffee</h3>
+                      <p class="text-meta">Sun, Jun 21 · 9:00 AM</p>
+                    </div>
+
+                    <span class="badge">✓ Going</span>
+                    <span class="text-muted" aria-hidden="true">›</span>
+                  </a>
+                </li>
+
+                <li>
+                  <a class="row item" href="group.html">
+                    <time
+                      class="tile size-xl"
+                      datetime="2026-06-26"
+                    >
+                      <span class="text-xs text-muted">Jun</span>
+                      <span class="text-xl text-bold">26</span>
+                    </time>
+
+                    <div class="stack gap-0 grow">
+                      <h3>Movie Night</h3>
+                      <p class="text-meta">Fri, Jun 26 · 7:00 PM</p>
+                    </div>
+
+                    <span class="badge">✓ Going</span>
+                    <span class="text-muted" aria-hidden="true">›</span>
+                  </a>
+                </li>
+
+                <li>
+                  <a class="row item" href="group.html">
+                    <time
+                      class="tile size-xl"
+                      datetime="2026-06-28"
+                    >
+                      <span class="text-xs text-muted">Jun</span>
+                      <span class="text-xl text-bold">28</span>
+                    </time>
+
+                    <div class="stack gap-0 grow">
+                      <h3>Birthday Party</h3>
+                      <p class="text-meta">Sun, Jun 28 · 4:00 PM</p>
+                    </div>
+
+                    <span class="badge">✓ Going</span>
+                    <span class="text-muted" aria-hidden="true">›</span>
+                  </a>
+                </li>
+
+                <li>
+                  <a class="row item" href="availability.html">
+                    <span class="tile size-xl">
+                      <span class="text-xs text-muted">Jul</span>
+                      <span class="text-xl text-bold">?</span>
+                    </span>
+
+                    <div class="stack gap-0 grow">
+                      <h3>Vacation</h3>
+                      <p class="text-meta">Date not finalized</p>
+                    </div>
+
+                    <span class="badge">Date pending</span>
+                    <span class="text-muted" aria-hidden="true">›</span>
+                  </a>
+                </li>
+              </ul>
+
+              <article class="card-section stack gap-4" aria-labelledby="selected-title">
+                <div class="row row-between">
+                  <p class="text-meta">Selected event</p>
+                  <span class="badge tone-accent">Confirmed</span>
+                </div>
+
+                <div class="stack gap-2">
+                  <h3 class="text-xl" id="selected-title">Sunday trail &amp; coffee</h3>
+
+                  <p class="text-muted">
+                    A little fresh air, a good trail, and an even better coffee
+                    afterwards. Let’s explore the Riverside loop together.
+                  </p>
+                </div>
+
+                <p class="row row-wrap gap-5 text-meta">
+                  <span>Sun, Jun 21 · 9:00 AM</span>
+                  <span>Riverside Park, north entrance</span>
+                </p>
+
+                <div class="row gap-3 text-meta">
+                  <ul class="row gap-0 avatar-stack" aria-hidden="true">
+                    <li class="tile avatar">A</li>
+                    <li class="tile avatar">J</li>
+                    <li class="tile avatar">T</li>
+                    <li class="tile avatar">M</li>
+                    <li class="tile avatar">S</li>
+                  </ul>
+
+                  <span>Alex, Jamie, Taylor +2</span>
+                </div>
+
+                <input
+                  class="tab-input"
+                  type="radio"
+                  name="event-tab"
+                  id="tab-chat"
+                  checked
+                />
+
+                <input
+                  class="tab-input"
+                  type="radio"
+                  name="event-tab"
+                  id="tab-tasks"
+                />
+
+                <div class="tabs row gap-0 card-bleed border-top border-bottom">
+                  <label for="tab-chat">Event chat</label>
+                  <label for="tab-tasks">Event tasks</label>
+                </div>
+
+                <div class="panel-chat stack gap-4">
+                  <ol class="stack gap-4">
+                    <li class="row row-top gap-3">
+                      <span class="tile avatar" aria-hidden="true">M</span>
+
+                      <div class="stack gap-1">
+                        <div class="row row-baseline gap-2">
+                          <strong class="text-sm">Morgan</strong>
+                          <time class="text-xs text-muted" datetime="10:20">10:20 AM</time>
+                        </div>
+
+                        <p class="msg-bubble">
+                          I added the trail route to our tasks. It’s about 5
+                          miles, nice and easy.
+                        </p>
+                      </div>
+                    </li>
+
+                    <li class="row row-top gap-3">
+                      <span class="tile avatar" aria-hidden="true">A</span>
+
+                      <div class="stack gap-1">
+                        <div class="row row-baseline gap-2">
+                          <strong class="text-sm">Alex</strong>
+                          <time class="text-xs text-muted" datetime="10:24">10:24 AM</time>
+                        </div>
+
+                        <p class="msg-bubble">
+                          I’ll find us a good coffee spot nearby. This is
+                          going to be a good one.
+                        </p>
+                      </div>
+                    </li>
+                  </ol>
+
+                  <form class="row gap-2" action="#">
+                    <input
+                      class="input grow"
+                      type="text"
+                      id="event-message"
+                      placeholder="Message Sunday trail &amp; coffee…"
+                    />
+
+                    <button class="btn" type="button">Send ↗</button>
+                  </form>
+                </div>
+
+                <div class="panel-tasks stack gap-4">
+                  <div class="row row-between row-baseline">
+                    <h4 class="row gap-2">
+                      Making it happen
+                      <span class="badge">1</span>
+                    </h4>
+
+                    <a class="btn btn--primary" href="#">Add task</a>
+                  </div>
+
+                  <ul class="divided">
+                    <li class="task row row-top gap-3">
+                      <input
+                        class="checkbox"
+                        type="checkbox"
+                        id="task-coffee"
+                        aria-labelledby="task-coffee-title"
+                      />
+
+                      <span class="stack gap-0 grow">
+                        <span class="task-title text-medium" id="task-coffee-title">
+                          Find a good coffee spot
+                        </span>
+                        <span class="text-meta">To do · Alex</span>
+                      </span>
+
+                      <button
+                        class="btn btn-small"
+                        type="button"
+                        aria-label="Edit task: Find a good coffee spot"
+                      >
+                        Edit
+                      </button>
+                    </li>
+
+                    <li class="task row row-top gap-3">
+                      <input
+                        class="checkbox"
+                        type="checkbox"
+                        id="task-route"
+                        aria-labelledby="task-route-title"
+                        checked
+                      />
+
+                      <span class="stack gap-0 grow">
+                        <span class="task-title text-medium" id="task-route-title">
+                          Share the trail route
+                        </span>
+                        <span class="text-meta">Completed · Morgan</span>
+                      </span>
+
+                      <button
+                        class="btn btn-small"
+                        type="button"
+                        aria-label="Edit task: Share the trail route"
+                      >
+                        Edit
+                      </button>
+                    </li>
+                  </ul>
+                </div>
+              </article>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+
+</html>

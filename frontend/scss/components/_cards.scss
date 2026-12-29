@@ -1,0 +1,61 @@
+// ==========================================================================
+// Card stylings
+// ==========================================================================
+
+@use '../base/styles' as base;
+
+.card {
+  --backdrop: var(--surface);
+
+  @include base.flex-column(base.$space-4);
+  padding: var(--card-pad-y) var(--card-pad-x);
+  background: base.$surface;
+  border: 1px solid base.$line;
+  border-radius: base.$radius;
+}
+
+.card--highlighted {
+  background: base.$accent-soft;
+  color: base.$accent-dark;
+  border-color: base.$accent-line;
+}
+
+.card__header {
+  @include base.flex-column(base.$space-1);
+}
+
+.card__header--with-actions {
+  @include base.flex-row(base.$space-4, baseline);
+  justify-content: space-between;
+}
+
+.card__title {
+  font-size: base.$text-lg;
+}
+
+.card__subtitle {
+  @include base.text-meta;
+}
+
+.card__body {
+  @include base.flex-column(base.$space-4);
+}
+
+.card-link {
+  @include base.hover-transition;
+
+  &:hover {
+    border-color: base.$accent;
+  }
+}
+
+// Stretch an element across the card padding so it touches the card edges
+.card-bleed {
+  margin-inline: var(--card-bleed);
+}
+
+.card-section {
+  margin-inline: var(--card-bleed);
+  padding: var(--card-pad-y) var(--card-pad-x) 0;
+  border-top: 1px solid base.$line;
+}

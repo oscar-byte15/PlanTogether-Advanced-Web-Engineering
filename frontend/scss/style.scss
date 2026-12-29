@@ -1,0 +1,52 @@
+
+/*
+ * PlanTogether - Site-wide Sass entrypoint
+ *
+ * Compiles to generated-styles/style.css.
+ * Uses Sass @use modules.
+ * Generated CSS should not be edited directly.
+ */
+
+// Base styling
+@use "base/css-custom-properties";
+@use "base/reset";
+@use "base/typography";
+@use "base/layout";
+@use "base/utilities";
+
+// Application layout
+@use "layout/app";
+@use "layout/page";
+@use "layout/legacy-sidebar";
+@use "layout/topbar";
+
+// Shared components
+@use "components/availability";
+@use "components/breadcrumbs";
+@use "components/buttons";
+@use "components/cards";
+@use "components/badges";
+@use "components/lists";
+@use "components/sidebar";
+@use "components/tables";
+
+// Additional migrated components
+@use "components/tiles";
+@use "components/forms";
+@use "components/tasks";
+@use "components/chat";
+@use "components/tabs";
+@use "components/calendar";
+
+@use "components/tones";
+
+// Lab 02 - Participant & Invitation Management
+@use "components/event-invitations";
+
+// Page-specific styles
+@use "pages/form-shared";
+@use "pages/create-event";
+@use "pages/create-group";
+
+// Responsive rules
+@use "responsive";

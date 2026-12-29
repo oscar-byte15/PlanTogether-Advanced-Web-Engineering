@@ -1,0 +1,60 @@
+// ==========================================================================
+// CSS custom properties (generated :root block)
+//
+// Compiles to css/base/css-custom-properties.css, which style.css imports
+// first. The values come from the Sass tokens in _variables.scss, so there is
+// only one place to edit. The plain-CSS files of the pages that are not
+// migrated yet read these properties with var(--accent), var(--space-3), ...
+// ==========================================================================
+
+@use 'styles' as base;
+
+:root {
+  /* Colors */
+  --bg: #{base.$bg};
+  --surface: #{base.$surface};
+  --ink: #{base.$ink};
+  --muted: #{base.$muted};
+  --line: #{base.$line};
+  --line-strong: #{base.$line-strong};
+  --soft: #{base.$soft};
+
+  --accent: #{base.$accent};
+  --accent-dark: #{base.$accent-dark};
+  --accent-soft: #{base.$accent-soft};
+  --accent-mid: #{base.$accent-mid};
+  --accent-line: #{base.$accent-line};
+
+  --warn-soft: #{base.$warn-soft};
+  --warn-ink: #{base.$warn-ink};
+
+  /* Typography */
+  --font: #{base.$font-family};
+  --text-xs: #{base.$text-xs};
+  --text-sm: #{base.$text-sm};
+  --text-base: #{base.$text-base};
+  --text-lg: #{base.$text-lg};
+  --text-xl: #{base.$text-xl};
+  --text-2xl: #{base.$text-2xl};
+
+  /* Spacing scale: --space-1 ... --space-6 (generated from the $spacing map) */
+  @each $step, $value in base.$spacing {
+    --space-#{$step}: #{$value};
+  }
+
+  /* Shapes */
+  --radius: #{base.$radius};
+  --radius-sm: #{base.$radius-sm};
+  --radius-pill: #{base.$radius-pill};
+  --transition: #{base.$transition};
+
+  /* Component sizes. --page-pad is lowered in responsive.scss. */
+  --sidebar-width: #{base.$sidebar-width};
+  --page-pad: var(--space-6);
+  --card-pad-y: #{base.$card-pad-y};
+  --card-pad-x: var(--space-5);
+  --card-bleed: calc(var(--card-pad-x) * -1);
+
+  /* Color of the surface an element sits on (.card overrides it) */
+  --backdrop: var(--bg);
+}

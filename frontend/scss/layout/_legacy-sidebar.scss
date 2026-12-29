@@ -1,0 +1,22 @@
+
+// Compatibility styles for older HTML pages.
+// Kept separate until those pages are fully
+// migrated to BEM component classes.
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  padding: 1.25rem var(--space-4);
+  background: var(--surface);
+  border-right: 1px solid var(--line);
+}
+
+.nav-title {
+  padding-inline: var(--space-3);
+}
+
+.sidebar-user {
+  padding: var(--space-3) var(--space-3) 0;
+}

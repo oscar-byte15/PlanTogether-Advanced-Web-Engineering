@@ -1,0 +1,19 @@
+// ==========================================================================
+// Top bar
+// ==========================================================================
+
+@use '../base/styles' as base;
+
+.topbar {
+  @include base.flex-row;
+  justify-content: space-between;
+  min-height: 4rem;
+  padding-inline: var(--page-pad);
+  background: base.$surface;
+  border-bottom: 1px solid base.$line;
+}
+
+.topbar__actions {
+  @include base.flex-row;
+  @include base.text-meta;
+}

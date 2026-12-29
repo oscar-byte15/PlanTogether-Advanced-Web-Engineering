@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Availability – PlanTogether</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <a class="sidebar__header" href="/">
+        <span class="sidebar__icon" aria-hidden="true">P</span>
+        <span class="sidebar__title">PlanTogether</span>
+      </a>
+
+      <nav class="nav" aria-label="Workspace">
+        <h2 class="nav__title">Your workspace</h2>
+
+        <ul class="nav__list">
+          <li class="nav__item">
+            <a class="nav__link" href="/">
+              <span class="nav__icon" aria-hidden="true">⌂</span>
+              Home
+            </a>
+          </li>
+
+          <li class="nav__item">
+            <a class="nav__link" href="#">
+              <span class="nav__icon" aria-hidden="true">✉</span>
+              My Invitations
+            </a>
+          </li>
+
+          <li class="nav__item">
+            <a class="nav__link" href="#">
+              <span class="nav__icon" aria-hidden="true">▦</span>
+              My Events
+            </a>
+          </li>
+
+          <li class="nav__item">
+            <a class="nav__link" href="#">
+              <span class="nav__icon" aria-hidden="true">✓</span>
+              My Tasks
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Groups section (no groups feature yet, placeholder only) -->
+      <nav class="nav" aria-label="Groups">
+        <h2 class="nav__title">Your groups</h2>
+
+        <ul class="nav__list">
+          <!-- No groups available yet -->
+        </ul>
+
+        <a class="nav__action" href="#">+ Create group</a>
+      </nav>
+
+      <div class="user-info">
+        <span class="user-info__avatar" aria-hidden="true">U</span>
+
+        <span class="user-info__content">
+          <strong class="user-info__name">User</strong>
+          <span class="user-info__subtext">Personal account</span>
+        </span>
+      </div>
+    </aside>
+
+    <div class="main-col">
+      <header class="topbar">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <ol class="breadcrumb__list">
+            <li class="breadcrumb__item"><a class="breadcrumb__link" href="/">Workspace</a></li>
+            <!-- Dummy group name – groups are not implemented yet -->
+            <li class="breadcrumb__item"><a class="breadcrumb__link" href="#">My Group</a></li>
+            <li class="breadcrumb__item"><a class="breadcrumb__link breadcrumb__link--active" href="#"
+                aria-current="location">Availability Poll</a></li>
+          </ol>
+        </nav>
+
+        <div class="topbar__actions">
+          <time class="topbar__date" th:datetime="${#temporals.format(T(java.time.LocalDate).now(), 'yyyy-MM-dd')}"
+            th:text="${#temporals.format(T(java.time.LocalDate).now(), 'EEEE, MMMM d, yyyy')}">
+            Thursday, June 18, 2026
+          </time>
+
+          <button class="btn btn-icon size-md text-muted" type="button" aria-label="Notifications">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M18 9a6 6 0 0 0-12 0v4l-2 3h16l-2-3z" />
+              <path d="M10 19a2 2 0 0 0 4 0" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="page">
+
+        <header class="page__header">
+          <a class="page-header__back" href="#">← Back to My Group</a>
+          <!-- Dummy group name – groups are not implemented yet -->
+          <p class="page-header__subtext">My Group</p>
+          <h1 class="page-header__title">Availability Poll</h1>
+        </header>
+
+        <article class="card" aria-labelledby="time-title">
+          <div class="card__header">
+            <h2 class="card__title" id="time-title">Find the perfect time</h2>
+
+            <p class="card__subtitle">
+              Mark your availability below. The overlap table shows when the
+              group is available together.
+            </p>
+          </div>
+
+          <div class="card__body">
+
+            <!-- ═══════ Best-fit suggestion ═══════ -->
+            <article class="card card--highlighted" aria-labelledby="best-fit-title"
+                     th:if="${!suggestions.isEmpty()}" th:with="best=${suggestions.get(0)}">
+              <div class="card__header">
+                <h2 class="card__title" id="best-fit-title"
+                    th:text="|${best.availableCount} people are available on ${#temporals.format(best.start, 'EEEE, MMMM d')}, between ${#temporals.format(best.start, 'h:mm a')} and ${#temporals.format(best.end, 'h:mm a')}.|">
+                  4 people are available on Friday, July 10, between 6:00 PM and 8:00 PM.
+                </h2>
+
+                <p class="card__subtitle" th:if="${suggestions.size() > 1}" th:with="second=${suggestions.get(1)}"
+                   th:text="|Second-best option: ${#temporals.format(second.start, 'EEEE, MMMM d')}, between ${#temporals.format(second.start, 'h:mm a')} and ${#temporals.format(second.end, 'h:mm a')}.|">
+                </p>
+              </div>
+            </article>
+
+            <!-- ═══════ Your availability (checkboxes) ═══════ -->
+            <section class="availability-section" aria-labelledby="my-availability-title">
+              <h3 class="availability-section__title" id="my-availability-title">Your availability</h3>
+
+              <form th:action="@{/availability/{pollId}(pollId=${poll.id})}" method="post">
+                <input type="hidden" name="userId" th:value="${userId}" />
+
+                <div class="table__wrapper">
+                  <table class="table__table">
+                    <thead class="table__head">
+                      <tr>
+                        <th scope="col">Time</th>
+                        <th scope="col" th:each="day : ${poll.pollDates}"
+                          th:text="${#temporals.format(day.day, 'EEE, MMM d')}">
+                          Fri, Jul 3
+                        </th>
+                      </tr>
+                    </thead>
+
+                    <tbody class="table__body">
+                      <tr th:each="slot : ${slotStarts}">
+                        <th scope="row"
+                          th:text="${#temporals.format(slot, 'h:mm a') + ' – ' + #temporals.format(slot.plusMinutes(30), 'h:mm a')}">
+                          9:00 AM – 9:30 AM
+                        </th>
+
+                        <td class="table__cell" th:each="day : ${poll.pollDates}">
+                          <input type="checkbox" name="slots"
+                            th:value="${day.id + '|' + #temporals.format(slot, 'HH:mm')}"
+                            th:checked="${checkedSlots.get(day.id)?.contains(slot) ?: false}"
+                            th:aria-label="${#temporals.format(day.day, 'EEE, MMM d') + ', ' + #temporals.format(slot, 'h:mm a')}"
+                          />
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <footer class="card__footer">
+                  <div class="card__actions">
+                    <button class="btn btn--primary self-start" type="submit">Save availability</button>
+                  </div>
+                </footer>
+              </form>
+            </section>
+
+            <!-- ═══════ Group overlap table ═══════ -->
+            <section class="availability-section" aria-labelledby="group-availability-title">
+              <h3 class="availability-section__title" id="group-availability-title">Group availability overlap</h3>
+
+              <div class="table__wrapper">
+                <table class="table__table">
+                  <thead class="table__head">
+                    <tr>
+                      <th scope="col">Time</th>
+                      <th scope="col" th:each="day : ${poll.pollDates}"
+                        th:text="${#temporals.format(day.day, 'EEE, MMM d')}">
+                        Fri, Jul 3
+                      </th>
+                    </tr>
+                  </thead>
+
+                  <tbody class="table__body">
+                    <tr th:each="slot : ${slotStarts}">
+                      <th scope="row"
+                        th:text="${#temporals.format(slot, 'h:mm a') + ' – ' + #temporals.format(slot.plusMinutes(30), 'h:mm a')}">
+                        9:00 AM – 9:30 AM
+                      </th>
+                      <td th:each="day : ${poll.pollDates}"
+                          th:with="count=${overlap.get(day.day)?.get(slot) ?: 0}"
+                          th:class="'table__cell lvl-' + ${count > 4 ? 4 : count}"
+                          th:text="${count > 0 ? count : ''}">
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+          </div>
+        </article>
+      </main>
+    </div>
+  </div>
+</body>
+
+</html>

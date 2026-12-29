@@ -1,0 +1,67 @@
+
+// Shared site form controls.
+// Create-page fields remain in pages/_form-shared.scss.
+
+@use "../base/styles" as base;
+
+.input {
+  min-width: 0;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: base.$radius-sm;
+  background: var(--surface);
+
+  &:focus-visible {
+    outline-offset: 0;
+  }
+}
+
+.checkbox {
+  appearance: none;
+  display: grid;
+  place-content: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: none;
+  margin: 0.15rem 0 0;
+  border: 2px solid #98a39f;
+  border-radius: base.$radius-sm;
+  background: var(--surface);
+
+  &:checked {
+    background: var(--accent);
+    border-color: var(--accent);
+
+    &::after {
+      content: "";
+      width: 0.3rem;
+      height: 0.6rem;
+      margin-top: -2px;
+      border: solid base.$white;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+    }
+  }
+}
+
+progress {
+  appearance: none;
+  width: 100%;
+  height: 0.5rem;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--soft);
+  overflow: hidden;
+
+  &::-webkit-progress-bar {
+    background: var(--soft);
+  }
+
+  &::-webkit-progress-value {
+    background: var(--accent);
+  }
+
+  &::-moz-progress-bar {
+    background: var(--accent);
+  }
+}

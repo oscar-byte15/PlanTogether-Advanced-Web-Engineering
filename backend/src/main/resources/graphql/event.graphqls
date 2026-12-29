@@ -1,0 +1,54 @@
+enum EventStatus {
+    ACTIVE
+    CANCELLED
+}
+
+type Event {
+    id: ID!
+    groupId: ID!
+    group: Group!
+    title: String!
+    description: String
+    location: String
+    startDate: DateTime
+    endDate: DateTime
+    status: EventStatus!
+}
+
+# Shared input for event creation and full updates
+input EventInput {
+    title: String!
+    description: String
+    location: String
+    startDate: DateTime
+    endDate: DateTime
+}
+
+extend type Query {
+
+    # Retrieve an individual event by its ID
+    getEvent(eventId: ID!): Event
+
+    # Retrieve all events or only upcoming active events
+    getEvents(upcoming: Boolean! = false): [Event!]!
+}
+
+extend type Mutation {
+
+    # Create an event belonging to an existing group
+    createEvent(
+        groupId: ID!
+        input: EventInput!
+    ): Event
+
+    # Fully update an existing event
+    updateEvent(
+        eventId: ID!
+        input: EventInput!
+    ): Event
+
+    # Cancel an event while preserving its information
+    cancelEvent(
+        eventId: ID!
+    ): Event
+}

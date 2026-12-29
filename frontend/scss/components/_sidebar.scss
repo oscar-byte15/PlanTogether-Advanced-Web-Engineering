@@ -1,0 +1,124 @@
+// ==========================================================================
+// Sidebar stylings
+// ==========================================================================
+
+@use '../base/styles' as base;
+
+.sidebar {
+  @include base.flex-column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  padding: 1.25rem base.$space-4;
+  background: base.$surface;
+  border-right: 1px solid base.$line;
+}
+
+// --------------------------------------------------------------------------
+// Logo and product name
+// --------------------------------------------------------------------------
+
+.sidebar__header {
+  @include base.flex-row(base.$space-3);
+}
+
+.sidebar__icon {
+  @include base.tile(base.$tile-md, base.$accent, base.$radius-sm);
+  color: base.$white;
+}
+
+.sidebar__title {
+  @include base.text-bold;
+}
+
+// --------------------------------------------------------------------------
+// Navigation
+// --------------------------------------------------------------------------
+
+.nav {
+  @include base.flex-column(base.$space-2);
+}
+
+.nav__title {
+  @include base.text-label;
+  padding-inline: base.$space-3;
+}
+
+.nav__link {
+  @include base.flex-row(base.$space-3);
+  @include base.hover-transition;
+  padding: base.$row-pad-y base.$space-3;
+  border-radius: base.$radius-sm;
+
+  // Hover is skipped on the active link
+  &:hover:not(.nav__link--active) {
+    background: base.$soft;
+  }
+
+  &--active {
+    background: base.$accent-soft;
+    color: base.$accent-dark;
+    @include base.text-bold;
+
+    .nav__icon,
+    .nav__group-icon {
+      color: base.$accent-dark;
+    }
+  }
+}
+
+.nav__icon {
+  @include base.tile(base.$tile-sm, transparent, base.$radius-sm);
+  color: base.$muted;
+}
+
+.nav__group-icon {
+  @include base.tile(base.$tile-sm, base.$soft, base.$radius-sm);
+  font-size: base.$text-xs;
+  @include base.text-bold;
+  color: base.$muted;
+}
+
+.nav__badge {
+  @include base.badge;
+  margin-left: auto;
+}
+
+.nav__action {
+  @include base.hover-transition;
+  padding: base.$row-pad-y base.$space-3;
+  border-radius: base.$radius-sm;
+  font-size: base.$text-sm;
+
+  &:hover {
+    background: base.$soft;
+  }
+}
+
+// --------------------------------------------------------------------------
+// User block (bottom of the sidebar)
+// --------------------------------------------------------------------------
+
+// margin-top: auto pushes the block to the bottom of the column
+.user-info {
+  @include base.flex-row(base.$space-3);
+  border-top: 1px solid base.$line;
+  margin-top: auto;
+  padding: base.$space-3 base.$space-3 0;
+}
+
+.user-info__avatar {
+  @include base.tile(base.$tile-md, base.$accent-soft, 50%);
+  color: base.$accent-dark;
+  font-size: base.$text-sm;
+  font-weight: 700;
+}
+
+.user-info__content {
+  @include base.flex-column(0);
+}
+
+.user-info__subtext {
+  @include base.text-meta;
+}

@@ -1,0 +1,92 @@
+
+/*
+ * List component.
+ *
+ * Existing BEM list styles and compatibility
+ * selectors are kept together.
+ *
+ * Responsive styles live beside their component.
+ */
+
+@use "../base/styles" as base;
+
+.list-item {
+  @include base.flex-row;
+  flex-wrap: wrap;
+}
+
+.list-item__badge {
+  @include base.badge(
+    base.$warn-soft,
+    base.$warn-ink
+  );
+}
+
+.list-item__body {
+  @include base.flex-column(0);
+  flex: 1 1 10rem;
+  min-width: 0;
+}
+
+.list-item__subtitle {
+  @include base.text-meta;
+}
+
+.list-item__leading {
+  @include base.badge(
+    base.$warn-soft,
+    base.$warn-ink
+  );
+}
+
+.item {
+  @include base.hover-transition;
+
+  padding: 0.6rem base.$space-3;
+  border-radius: base.$radius-sm;
+
+  &:hover {
+    background: base.$soft;
+  }
+
+  &.is-active {
+    background: base.$accent-soft;
+    color: base.$accent-dark;
+    font-weight: 600;
+
+    .tile {
+      color: base.$accent-dark;
+    }
+  }
+}
+
+.divided {
+  > li {
+    padding-block: 0.85rem;
+    border-bottom: 1px solid base.$line;
+
+    &:first-child {
+      padding-top: 0;
+    }
+
+    &:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+  }
+}
+
+.scroll-list {
+  max-height: 15.5rem;
+  margin-inline: calc(var(--space-2) * -1);
+  padding-inline: var(--space-2);
+  overflow-y: auto;
+}
+
+// Responsive list styles.
+@include base.respond-below(base.$bp-tablet) {
+  .list-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

@@ -1,0 +1,42 @@
+
+// Radio-based tabs remain keyboard accessible.
+// Existing HTML ID selectors are preserved.
+
+.tab-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.tabs {
+  label {
+    flex: 1;
+    padding: var(--space-3) var(--space-4);
+    text-align: center;
+    font-weight: 600;
+    color: var(--muted);
+
+    &:hover {
+      background: var(--soft);
+    }
+  }
+}
+
+#tab-chat:checked ~ .tabs label[for="tab-chat"],
+#tab-tasks:checked ~ .tabs label[for="tab-tasks"] {
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+  box-shadow: inset 0 -3px 0 var(--accent);
+}
+
+#tab-chat:focus-visible ~ .tabs label[for="tab-chat"],
+#tab-tasks:focus-visible ~ .tabs label[for="tab-tasks"] {
+  outline: 3px solid var(--accent);
+  outline-offset: -3px;
+}
+
+#tab-chat:not(:checked) ~ .panel-chat,
+#tab-tasks:not(:checked) ~ .panel-tasks {
+  display: none;
+}

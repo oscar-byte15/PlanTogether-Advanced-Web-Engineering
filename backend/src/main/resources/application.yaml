@@ -1,0 +1,14 @@
+spring:
+  application:
+    name: PlanTogether
+  jpa:
+    show-sql: true
+  graphql:
+    graphiql:
+      enabled: true
+  web:
+    error:
+      include-stacktrace: never
+
+demo:
+  availability: false

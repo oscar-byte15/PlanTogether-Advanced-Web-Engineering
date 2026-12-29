@@ -1,0 +1,129 @@
+// ==========================================================================
+// Sass variables
+//
+// Single source of truth for every raw value of the project.
+//
+// Values that must still be changeable at runtime 
+// (see css-custom-properties.scss) are additionally exported as CSS
+// custom properties, so the plain-CSS files of the other pages keep working
+// with var(--accent), var(--space-3), ... while they aren't "migrated"
+// ==========================================================================
+
+// --------------------------------------------------------------------------
+// Colors
+// --------------------------------------------------------------------------
+
+// Neutral palette
+$bg:          #f1f3f2;
+$surface:     #ffffff;
+$ink:         #1b2422;
+$muted:       #66706d;
+$line:        #d8dedc;
+$line-strong: #b9c3c0;
+$soft:        #e8edeb;
+
+// Accent palette (teal)
+$accent:      #1f6f63;
+$accent-dark: #175349;
+$accent-soft: #dcece9;
+$accent-mid:  #9ccbc3;
+$accent-line: #b6d6d0;
+
+// Warning palette (e.g. "Active poll" badge)
+$warn-soft:   #f2e8cf;
+$warn-ink:    #6b5314;
+
+$error:       #970000;
+
+$white:       #fff;
+
+// --------------------------------------------------------------------------
+// Typography
+// --------------------------------------------------------------------------
+
+$font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+
+$text-xs:   0.75rem;
+$text-sm:   0.85rem;
+$text-base: 1rem;
+$text-lg:   1.15rem;
+$text-xl:   1.4rem;
+$text-2xl:  2.1rem;
+
+// --------------------------------------------------------------------------
+// Spacing
+// --------------------------------------------------------------------------
+
+$space-1: 0.25rem;
+$space-2: 0.5rem;
+$space-3: 0.75rem;
+$space-4: 1rem;
+$space-5: 1.5rem;
+$space-6: 2rem;
+
+// The same scale as a map, so that loops can generate the --space-* custom
+// properties (css-custom-properties.scss) and the .gap-* utilities
+// (layout.scss) from one list instead of repeating every step by hand.
+$spacing: (
+  1: $space-1,
+  2: $space-2,
+  3: $space-3,
+  4: $space-4,
+  5: $space-5,
+  6: $space-6,
+);
+
+// --------------------------------------------------------------------------
+// Shape and motion
+// --------------------------------------------------------------------------
+
+$radius:      8px;
+$radius-sm:   5px;
+$radius-pill: 999px;
+$transition:  0.15s;
+
+// --------------------------------------------------------------------------
+// Component sizes
+// --------------------------------------------------------------------------
+
+$sidebar-width: 16.5rem;
+$card-pad-y:    1.25rem;
+
+// Square boxes (icons, avatars). Named after the .size-* helpers.
+$tile-sm: 1.5rem;
+$tile-md: 2.25rem;
+$tile-lg: 3rem;
+$tile-xl: 3.5rem;
+
+// Padding shared by clickable rows (sidebar links, "Create group" action)
+$row-pad-y: 0.6rem;
+
+// Padding of pill shaped labels (badges)
+$badge-pad: 0.1rem 0.6rem;
+
+// --------------------------------------------------------------------------
+// Breakpoints (max-width, used through the respond-below mixin)
+// --------------------------------------------------------------------------
+
+$bp-desktop-sm: 1150px;
+$bp-tablet:     800px;
+
+
+/*
+ * Create Event / Create Group shared layout values.
+ *
+ * Fixed dimensions and breakpoints are centralized here
+ * so both pages remain consistent.
+ *
+ * CSS custom properties are retained for theme colors
+ * and spacing that can change in the browser.
+ */
+
+$form-page-max-width: 1200px;
+$form-aside-width: 18rem;
+$form-icon-button-size: 2.6rem;
+$form-icon-svg-size: 18px;
+$form-field-placeholder: #87928e;
+
+$bp-form-tablet: 1050px;
+$bp-form-phone: 620px;

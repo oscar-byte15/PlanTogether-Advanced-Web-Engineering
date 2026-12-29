@@ -1,0 +1,51 @@
+
+// Calendar state classes remain compatible
+// with the existing HTML markup.
+
+.calendar {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: center;
+
+  th {
+    padding: 0.4rem 0;
+    font-weight: inherit;
+  }
+
+  td {
+    padding: 0.15rem 0;
+  }
+}
+
+.cal-day {
+  position: relative;
+  background: none;
+
+  &.is-today {
+    background: var(--accent);
+    color: #fff;
+    font-weight: 700;
+  }
+
+  &.has-event {
+    font-weight: 700;
+
+    &::after {
+      content: "";
+      position: absolute;
+      bottom: 3px;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+  }
+
+  &.is-today.has-event::after {
+    background: #fff;
+  }
+}
+
+a.cal-day:hover {
+  background: var(--soft);
+}

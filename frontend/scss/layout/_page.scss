@@ -1,0 +1,28 @@
+// ==========================================================================
+// Page and page header
+// ==========================================================================
+
+@use '../base/styles' as base;
+
+.page {
+  @include base.flex-column;
+}
+
+.page__header {
+  @include base.flex-column(base.$space-1);
+}
+
+.page-header__back {
+  margin-bottom: base.$space-4;
+  font-size: base.$text-sm;
+  align-self: flex-start;
+  @include base.muted-link;
+}
+
+.page-header__subtext {
+  @include base.text-meta;
+}
+
+.page-header__title {
+  @include base.text-2xl;
+}

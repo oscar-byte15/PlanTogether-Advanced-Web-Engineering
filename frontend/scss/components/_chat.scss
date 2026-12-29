@@ -1,0 +1,10 @@
+
+// Chat bubble is a standalone component.
+
+.msg-bubble {
+  align-self: flex-start;
+  max-width: 34rem;
+  padding: 0.6rem 0.9rem;
+  border-radius: 2px 14px 14px 14px;
+  background: var(--soft);
+}

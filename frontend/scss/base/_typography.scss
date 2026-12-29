@@ -1,0 +1,39 @@
+// ==========================================================================
+// Typography utilities
+// ==========================================================================
+
+@use 'styles' as base;
+
+// Sizes
+.text-xs { font-size: base.$text-xs; }
+.text-sm { font-size: base.$text-sm; }
+.text-lg { font-size: base.$text-lg; }
+.text-xl { font-size: base.$text-xl; }
+
+.text-2xl {
+  @include base.text-2xl;
+}
+
+// Weights and colors
+.text-medium { font-weight: 500; }
+.text-bold   { @include base.text-bold; }
+.text-muted  { color: base.$muted; }
+.text-center { text-align: center; }
+
+// Presets
+.text-meta {
+  @include base.text-meta
+}
+
+.text-label {
+  @include base.text-label;
+}
+
+.link:not(.text-bold) {
+  color: base.$muted;
+}
+
+.link:hover:not(.text-bold) {
+  color: base.$ink;
+  text-decoration: underline;
+}

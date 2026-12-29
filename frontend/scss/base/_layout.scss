@@ -1,0 +1,66 @@
+// ==========================================================================
+// Layout utilities
+//
+// Flex rows, stacks, grids and gap helpers. The pages that are not migrated
+// to BEM yet are built from these classes; BEM components use the matching
+// mixins (flex-row, flex-column) instead.
+// ==========================================================================
+
+@use 'styles' as base;
+
+// Horizontal flex container, vertically centered
+.row {
+  @include base.flex-row;
+}
+
+.row-between  { justify-content: space-between; }
+.row-wrap     { flex-wrap: wrap; }
+.row-top      { align-items: flex-start; }
+.row-bottom   { align-items: flex-end; }
+.row-baseline { align-items: baseline; }
+
+// Vertical flex container
+.stack {
+  @include base.flex-column;
+}
+
+// Equal-width columns (3 by default, fewer on small screens: responsive.scss)
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: base.$space-5;
+}
+
+.grid-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.items-start {
+  align-items: start;
+}
+
+// Gap helpers (.gap-0 ... .gap-6) override the default gap of .row, .stack
+// and .grid. They must stay below those classes to win the cascade.
+.gap-0 {
+  gap: 0;
+}
+
+@each $step, $value in base.$spacing {
+  .gap-#{$step} {
+    gap: $value;
+  }
+}
+
+// Flex item helpers
+.grow {
+  flex: 1;
+  min-width: 0;
+}
+
+.self-start {
+  align-self: flex-start;
+}
+
+.content-narrow {
+  max-width: 50%;
+}

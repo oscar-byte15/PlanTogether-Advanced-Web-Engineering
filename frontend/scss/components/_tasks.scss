@@ -1,0 +1,9 @@
+
+// Completed tasks receive a muted title style.
+
+.task {
+  .checkbox:checked ~ * .task-title {
+    color: var(--muted);
+    text-decoration: line-through;
+  }
+}

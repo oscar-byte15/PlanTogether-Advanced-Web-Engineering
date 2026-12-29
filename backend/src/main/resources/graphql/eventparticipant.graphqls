@@ -1,0 +1,41 @@
+enum AttendanceStatus {
+    PENDING
+    CONFIRMED
+    DECLINED
+}
+
+type EventParticipant {
+    id: ID!
+    eventId: ID!
+    userId: ID!
+    status: AttendanceStatus!
+    event: Event!
+    user: User!
+}
+
+extend type Query {
+    getParticipants(eventId: ID!): [EventParticipant!]!
+    getUserInvitations(userId: ID!): [EventParticipant!]!
+}
+
+extend type Mutation {
+    inviteParticipant(
+        eventId: ID!, userId: ID!
+    ): EventParticipant!
+
+    acceptInvitation(
+        eventId: ID!, userId: ID!
+    ): EventParticipant!
+
+    declineInvitation(
+        eventId: ID!, userId: ID!
+    ): EventParticipant!
+}
+
+extend type Event {
+    participants: [EventParticipant!]!
+}
+
+extend type User {
+    eventInvitations: [EventParticipant!]!
+}

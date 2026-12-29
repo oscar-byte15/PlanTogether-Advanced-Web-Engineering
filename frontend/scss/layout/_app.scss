@@ -1,0 +1,24 @@
+// ==========================================================================
+// App shell
+// Two-column grid: fixed sidebar on the left
+// flexible main column on the right 
+// (collapses to one column in responsive.scss).
+// ==========================================================================
+
+@use '../base/styles' as base;
+
+.app {
+  display: grid;
+  grid-template-columns: base.$sidebar-width minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.main-col {
+  @include base.flex-column(0);
+  min-width: 0;
+}
+
+main {
+  flex: 1;
+  padding: var(--page-pad);
+}

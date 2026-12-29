@@ -1,0 +1,167 @@
+
+/*
+ * Create Event page.
+ *
+ * Page-specific selectors are separated from
+ * the reusable form styles.
+ *
+ * Responsive breakpoints are centralized using
+ * Sass variables.
+ */
+
+@use "../base/styles" as base;
+
+/* Page Layout */
+.create-event-page {
+  @include base.flex-column(var(--space-5));
+
+  max-width: base.$form-page-max-width;
+  width: 100%;
+
+  &__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) base.$form-aside-width;
+    gap: var(--space-5);
+    align-items: start;
+  }
+
+  &__side {
+    @include base.flex-column(var(--space-4));
+  }
+}
+
+/* Event Form */
+.event-form {
+  min-width: 0;
+  overflow: hidden;
+
+  @include base.surface-panel;
+
+  &__header {
+    @include base.form-header;
+  }
+
+  &__title {
+    font-size: var(--text-lg);
+    margin-bottom: 0.2rem;
+  }
+
+  &__subtitle {
+    color: var(--muted);
+    font-size: var(--text-sm);
+  }
+
+  &__step {
+    @include base.centered-icon;
+
+    flex: none;
+    width: 2.65rem;
+    height: 2.65rem;
+    border-radius: var(--radius);
+    background: var(--accent-soft);
+    color: var(--accent-dark);
+    font-weight: 700;
+  }
+
+  &__body {
+    @include base.flex-column(var(--space-5));
+    padding: var(--space-5);
+  }
+
+  &__dates {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: var(--space-4);
+    min-width: 0;
+  }
+
+  &__dates-title {
+    padding: 0 0.3rem;
+    font-weight: 650;
+    font-size: var(--text-sm);
+  }
+
+  &__dates-description {
+    margin-bottom: var(--space-3);
+    color: var(--muted);
+    font-size: var(--text-sm);
+  }
+
+  &__date-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+
+  &__dates-hint {
+    margin-top: var(--space-3);
+    @include base.helper-text(base.$text-xs, 1.5);
+  }
+
+  &__actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    border-top: 1px solid var(--line);
+    padding-top: var(--space-5);
+  }
+
+  &__note {
+    @include base.helper-text(base.$text-xs, 1.5);
+    text-align: right;
+  }
+}
+
+/* Event-only field label */
+.form-field__label {
+  font-weight: 650;
+  font-size: var(--text-sm);
+}
+
+/* Tablet */
+@include base.respond-below(base.$bp-form-tablet) {
+  .create-event-page {
+    &__layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    &__side {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+}
+
+/* Mobile */
+@include base.respond-below(base.$bp-form-phone) {
+  .create-event-page {
+    &__side {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .event-form {
+    &__date-grid {
+      grid-template-columns: 1fr;
+    }
+
+    &__header,
+    &__body {
+      padding: var(--space-4);
+    }
+
+    &__actions {
+      justify-content: stretch;
+
+      .btn {
+        flex: 1;
+      }
+    }
+
+    &__note {
+      text-align: left;
+    }
+  }
+}

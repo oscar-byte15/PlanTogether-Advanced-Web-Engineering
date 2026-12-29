@@ -1,0 +1,9 @@
+// ==========================================================================
+// Availability Styings
+// ==========================================================================
+
+@use '../base/styles' as base;
+
+.availability-section, .availability-section > form {
+  @include base.flex-column(base.$space-2);
+}

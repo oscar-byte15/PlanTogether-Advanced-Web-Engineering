@@ -1,0 +1,12 @@
+#event-action[hidden], #event-feedback:empty, #group-feedback:empty { display: none; }
+#event-action { align-self: flex-start; }
+#event-list { grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); }
+#event-list .event-row, .event-group-name { min-width: 0; overflow-wrap: anywhere; }
+#event-list .event-card { display: flex; flex-direction: column; height: 100%; gap: .6rem; }
+.event-card h2 { font-size: 1.15rem; line-height: 1.35; }
+.event-card .event-actions { margin-top: auto; padding-top: .6rem; flex-wrap: wrap; }
+.event-status.upcoming { background: #e2efff; color: #184d90; }
+.event-status.ongoing { background: #def5e9; color: #165a41; }
+.event-status.planning { background: #fff1c8; color: #744700; }
+.event-status.past { background: #edf0f2; color: #414d56; }
+.event-status.cancelled { background: #ffe4e4; color: #902525; }

@@ -1,0 +1,112 @@
+// ==========================================================================
+// Tables and availability grid
+// ==========================================================================
+
+@use '../base/styles' as base;
+
+// Horizontal scroll container 
+.table__wrapper {
+  overflow-x: auto;
+  border-radius: base.$radius;
+  border: 1px solid base.$line;
+}
+
+.table__table {
+  width: 100%;
+  min-width: 40rem;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: base.$text-sm;
+
+  th,
+  td {
+    border: 1px solid base.$line;
+  }
+
+  // Remove the outer border lines
+  tr > :first-child { border-left: 0; }
+  tr > :last-child  { border-right: 0; }
+  tr:first-child > * { border-top: 0; }
+  tr:last-child > *  { border-bottom: 0; }
+
+  tbody th {
+    width: 10.5rem;
+    padding: 0.6rem base.$space-4;
+    font-weight: 500;
+    text-align: left;
+  }
+
+  td {
+    height: 2.75rem;
+    padding: 0;
+    text-align: center;
+  }
+}
+
+.table__head th {
+  padding: 0.6rem base.$space-3;
+  background: base.$soft;
+  text-align: left;
+}
+
+// --------------------------------------------------------------------------
+// Selectable time slot
+// A native checkbox drawn as a full-cell button
+// --------------------------------------------------------------------------
+
+.table__cell > input {
+  appearance: none;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  min-height: 2.4rem;
+  margin: 0;
+  background: base.$bg;
+
+  &:hover {
+    background: base.$soft;
+  }
+
+  &:checked {
+    background: base.$accent-soft;
+
+    &::after {
+      content: "✓";
+      color: base.$accent-dark;
+      font-weight: 700;
+    }
+  }
+}
+
+// --------------------------------------------------------------------------
+// Overlap heat map
+// The level is the number of people available
+// the more people the stronger the color
+// --------------------------------------------------------------------------
+
+.lvl-4 {
+  background: base.$accent-dark;
+  color: base.$white;
+  font-weight: 700;
+}
+
+.lvl-3 {
+  background: base.$accent;
+  color: base.$white;
+  font-weight: 700;
+}
+
+.lvl-2 {
+  background: base.$accent-mid;
+  font-weight: 700;
+}
+
+.lvl-1 {
+  background: base.$accent-soft;
+  font-weight: 700;
+}
+
+.lvl-0 {
+  background: base.$bg;
+}

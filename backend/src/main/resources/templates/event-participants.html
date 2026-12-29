@@ -1,0 +1,277 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Event Participants | PlanTogether</title>
+  <link rel="stylesheet" th:href="@{/css/event-participants.css}" />
+</head>
+
+<body>
+  <div class="app">
+
+    <aside class="sidebar stack">
+      <a class="row gap-3" href="index.html">
+        <span class="tile tone-solid" aria-hidden="true">P</span>
+        <span class="text-bold">PlanTogether</span>
+      </a>
+
+      <nav class="stack gap-2" aria-label="Workspace">
+        <h2 class="text-label nav-title">Your workspace</h2>
+        <ul>
+          <li>
+            <a class="row gap-3 item" href="index.html">
+              <span class="tile size-sm tone-plain text-muted"
+                    aria-hidden="true">⌂</span>
+              Home
+            </a>
+          </li>
+
+          <li>
+            <a class="row gap-3 item" href="invitations.html">
+              <span class="tile size-sm tone-plain text-muted"
+                    aria-hidden="true">✉</span>
+              My Invitations
+              <span class="badge ml-auto">3</span>
+            </a>
+          </li>
+
+          <li>
+            <a class="row gap-3 item is-active"
+               href="events.html" aria-current="page">
+              <span class="tile size-sm tone-plain text-muted"
+                    aria-hidden="true">▦</span>
+              My Events
+            </a>
+          </li>
+
+          <li>
+            <a class="row gap-3 item" href="tasks.html">
+              <span class="tile size-sm tone-plain text-muted"
+                    aria-hidden="true">✓</span>
+              My Tasks
+              <span class="badge ml-auto">3</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <nav class="stack gap-2" aria-label="Groups">
+        <div class="row row-between nav-title">
+          <h2 class="text-label">Your groups</h2>
+        </div>
+        <ul>
+          <li>
+            <a class="row gap-3 item" href="group.html">
+              <span class="tile size-sm text-xs text-bold text-muted"
+                    aria-hidden="true">W</span>
+              Walking Bugs
+              <span class="dot ml-auto"></span>
+            </a>
+          </li>
+          <li>
+            <a class="row gap-3 item" href="#">
+              <span class="tile size-sm text-xs text-bold text-muted"
+                    aria-hidden="true">C</span>
+              Chaos Troup
+            </a>
+          </li>
+          <li>
+            <a class="row gap-3 item" href="#">
+              <span class="tile size-sm text-xs text-bold text-muted"
+                    aria-hidden="true">B</span>
+              ByteSquad
+            </a>
+          </li>
+          <li>
+            <a class="row gap-3 item" href="#">
+              <span class="tile size-sm text-xs text-bold text-muted"
+                    aria-hidden="true">G</span>
+              GTA VI Delayers
+            </a>
+          </li>
+        </ul>
+
+        <a class="item text-sm" href="#">+ Create group</a>
+      </nav>
+
+      <div class="row gap-3 border-top mt-auto sidebar-user">
+        <span class="tile avatar" aria-hidden="true">U</span>
+        <span class="stack gap-0">
+          <strong>User Name</strong>
+          <span class="text-meta">Personal account</span>
+        </span>
+      </div>
+    </aside>
+
+    <div class="main-col">
+      <header class="topbar row row-between">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <ol class="row row-wrap gap-2">
+            <li>
+              <a class="link" href="index.html">Workspace</a>
+            </li>
+            <li>
+              <a class="link" href="events.html">My Events</a>
+            </li>
+            <li>
+              <span class="text-bold">Event Participants</span>
+            </li>
+          </ol>
+        </nav>
+
+        <div class="row text-meta">
+          <time datetime="2026-06-18">
+            Thursday, June 18, 2026
+          </time>
+          <button class="btn btn-icon size-md text-muted"
+                  type="button"
+                  aria-label="Notifications">
+            <svg class="icon" viewBox="0 0 24 24"
+                 aria-hidden="true">
+              <path d="M18 9a6 6 0 0 0-12 0v4l-2 3h16l-2-3z"/>
+              <path d="M10 19a2 2 0 0 0 4 0"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      
+        <main class="stack gap-3">
+
+            <!-- Event information -->
+            <header class="row row-between row-bottom row-collapse">
+                <div class="stack gap-1">
+
+                    <p class="text-meta" th:text="${group.name}">
+                        Group name
+                    </p>
+
+                    <h1 class="text-2xl" th:text="${event.title}">
+                        Event title
+                    </h1>
+
+                    <p class="text-meta" th:text="${event.location}">
+                        Event location
+                    </p>
+
+                </div>
+
+                <a class="btn" th:href="@{/events}">
+                    Back to events
+                </a>
+            </header>
+
+            <!-- Feedback messages -->
+            <p th:if="${successMessage != null}"
+            th:text="${successMessage}"
+            role="status">
+            </p>
+
+            <p th:if="${errorMessage != null}"
+            th:text="${errorMessage}"
+            role="alert">
+            </p>
+
+            <!-- Participants list -->
+            <section class="card participant-manager">
+
+                <div class="participant-manager__header">
+                    <h2 class="participant-manager__title">
+                        Invited Participants
+                    </h2>
+
+                    <p class="participant-manager__description">
+                        Track their participation status.
+                    </p>
+                </div>
+
+                <p th:if="${#lists.isEmpty(participants)}">
+                    No participants have been invited yet.
+                </p>
+
+                <ul class="participant-manager__list">
+
+                    <li class="participant-manager__item"
+                        th:each="participant : ${participants}">
+
+                        <span class="participant-manager__name"
+                            th:text="${participant.userId}">
+                            User ID
+                        </span>
+
+                        <span class="participant-manager__status"
+                            th:classappend="|participant-manager__status--${#strings.toLowerCase(participant.status.name())}|"
+                            th:text="${participant.status}">
+                            PENDING
+                        </span>
+
+                    </li>
+
+                </ul>
+            </section>
+
+            <!-- Invitation form -->
+            <section class="card participant-manager">
+
+                <div class="participant-manager__header">
+                    <h2 class="participant-manager__title">
+                        Invite Participants
+                    </h2>
+
+                    <p class="participant-manager__description">
+                        Select an existing user to invite.
+                    </p>
+                </div>
+
+                <p th:if="${#lists.isEmpty(availableUsers)}">
+                    No additional users are available.
+                </p>
+
+                <form class="participant-manager__form"
+                    th:action="@{/events/{eventId}/participants(eventId=${event.id})}"
+                    method="post"
+                    th:unless="${#lists.isEmpty(availableUsers)}">
+
+                    <div class="participant-manager__field">
+
+                        <label class="participant-manager__label"
+                            for="userId">
+                            Select participant
+                        </label>
+
+                        <select class="participant-manager__select"
+                                id="userId"
+                                name="userId"
+                                required>
+
+                            <option value="">Choose a user</option>
+
+                            <option th:each="user : ${availableUsers}"
+                                    th:value="${user.id}"
+                                    th:text="${user.id}">
+                            </option>
+
+                        </select>
+                    </div>
+
+                    <div class="participant-manager__actions">
+                        <button class="btn btn--primary"
+                                type="submit">
+                            Send Invitation
+                        </button>
+                    </div>
+
+                </form>
+
+            </section>
+
+        </main>
+
+    </div>
+  </div>
+</body>
+
+</html>

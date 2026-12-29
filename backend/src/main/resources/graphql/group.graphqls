@@ -1,0 +1,43 @@
+type Group {
+    id: ID!
+    name: String!
+    description: String
+    createdAt: DateTime!
+
+    # Retrieve associated events only when requested
+    # Page numbering starts at zero
+    # Valid page sizes range from 1 to 50
+    events(
+        page: Int! = 0
+        size: Int! = 10
+    ): [Event!]!
+}
+
+# Shared input for group creation and full updates
+input GroupInput {
+    name: String!
+    description: String
+}
+
+extend type Query {
+
+    # Retrieve an individual group by its ID
+    getGroup(groupId: ID!): Group
+
+    # Retrieve all groups
+    getGroups: [Group!]!
+}
+
+extend type Mutation {
+
+    # Create a new group
+    createGroup(
+        input: GroupInput!
+    ): Group
+
+    # Fully update an existing group
+    updateGroup(
+        groupId: ID!
+        input: GroupInput!
+    ): Group
+}

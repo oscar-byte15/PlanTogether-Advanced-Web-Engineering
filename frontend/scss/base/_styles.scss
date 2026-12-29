@@ -1,0 +1,12 @@
+// ==========================================================================
+// Base entry point
+// Re-exports reuables, eg variables and mixins, so a component only needs
+//
+//   @use '<relative path>/styles' as base;
+//
+// instead of having seperate imports for all reusable style classes or 
+// variables in every file
+// ==========================================================================
+
+@forward 'variables';
+@forward 'mixins';

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Create Event – PlanTogether</title>
+  <link rel="stylesheet" href="generated-styles/style.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" aria-label="Sidebar">
+      <a class="sidebar__header" href="index.html">
+        <span class="sidebar__icon" aria-hidden="true">P</span>
+        <span class="sidebar__title">PlanTogether</span>
+      </a>
+
+      <nav class="nav" aria-label="Workspace">
+        <h2 class="nav__title">Your workspace</h2>
+        <ul class="nav__list">
+          <li class="nav__item"><a class="nav__link" href="index.html"><span class="nav__icon" aria-hidden="true">⌂</span>Home</a></li>
+          <li class="nav__item"><a class="nav__link" href="invitations.html"><span class="nav__icon" aria-hidden="true">✉</span>My Invitations<span class="nav__badge">3</span></a></li>
+          <li class="nav__item"><a class="nav__link nav__link--active" href="events.html" aria-current="page"><span class="nav__icon" aria-hidden="true">▦</span>My Events</a></li>
+          <li class="nav__item"><a class="nav__link" href="tasks.html"><span class="nav__icon" aria-hidden="true">✓</span>My Tasks<span class="nav__badge">3</span></a></li>
+        </ul>
+      </nav>
+
+      <nav class="nav" aria-label="Groups">
+        <h2 class="nav__title">Your groups</h2>
+        <ul class="nav__list">
+          <li class="nav__item"><a class="nav__link" href="group.html"><span class="nav__group-icon" aria-hidden="true">W</span>Walking Bugs<span class="nav__dot" aria-hidden="true"></span></a></li>
+          <li class="nav__item"><a class="nav__link" href="#"><span class="nav__group-icon" aria-hidden="true">C</span>Chaos Troup</a></li>
+          <li class="nav__item"><a class="nav__link" href="#"><span class="nav__group-icon" aria-hidden="true">B</span>ByteSquad</a></li>
+          <li class="nav__item"><a class="nav__link" href="#"><span class="nav__group-icon" aria-hidden="true">G</span>GTA VI Delayers</a></li>
+        </ul>
+        <a class="nav__action" href="#">+ Create group</a>
+      </nav>
+
+      <div class="user-info">
+        <span class="user-info__avatar" aria-hidden="true">U</span>
+        <span class="user-info__content"><strong class="user-info__name">User Name</strong><span class="user-info__subtext">Personal account</span></span>
+      </div>
+    </aside>
+
+    <div class="main-col">
+      <header class="topbar">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <ol class="breadcrumb__list">
+            <li class="breadcrumb__item"><a class="breadcrumb__link" href="index.html">Workspace</a></li>
+            <li class="breadcrumb__item"><a class="breadcrumb__link" href="events.html">My Events</a></li>
+            <li class="breadcrumb__item"><span class="breadcrumb__link breadcrumb__link--active" aria-current="page">Create event</span></li>
+          </ol>
+        </nav>
+        <div class="topbar__actions">
+          <time class="topbar__date" datetime="2026-06-18">Thursday, June 18, 2026</time>
+          <button class="btn btn--icon" type="button" aria-label="Notifications">
+            <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0v4l-2 3h16l-2-3z"/><path d="M10 19a2 2 0 0 0 4 0"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="create-event-page">
+        <header class="page-header">
+          <a class="page-header__back" href="events.html">← Back to my events</a>
+          <p class="page-header__eyebrow">Bring everyone together</p>
+          <h1 class="page-header__title">Create a new event</h1>
+          <p class="page-header__description">Set the details for your next get-together. You can organize participants, tasks and availability later.</p>
+        </header>
+
+        <div class="create-event-page__layout">
+          <section class="event-form" aria-labelledby="event-form-title">
+            <div class="event-form__header">
+              <span class="event-form__step" aria-hidden="true">01</span>
+              <div class="event-form__heading-content">
+                <h2 class="event-form__title" id="event-form-title">Event details</h2>
+                <p class="event-form__subtitle">Fields marked <span aria-hidden="true">*</span> are required.</p>
+              </div>
+            </div>
+            <!-- Static click prototype: submitting navigates to My Events; no data is saved. -->
+            <form class="event-form__body" action="events.html" method="get">
+              <div class="form-field">
+                <label class="form-field__label" for="event-title">Event title <span class="form-field__required" aria-hidden="true">*</span></label>
+                <input class="form-field__control" id="event-title" type="text" placeholder="e.g. Sunday trail &amp; coffee" maxlength="160" required />
+                <p class="form-field__hint">Give your event a short, recognizable name.</p>
+              </div>
+              <div class="form-field">
+                <label class="form-field__label" for="event-group">Group <span class="form-field__required" aria-hidden="true">*</span></label>
+                <select class="form-field__control form-field__control--select" id="event-group" required>
+                  <option value="" disabled selected>Select a group</option>
+                  <option value="walking-bugs">Walking Bugs</option>
+                  <option value="chaos-troup">Chaos Troup</option>
+                  <option value="bytesquad">ByteSquad</option>
+                  <option value="gta-vi-delayers">GTA VI Delayers</option>
+                </select>
+                <p class="form-field__hint">Events belong to a group in PlanTogether.</p>
+              </div>
+              <div class="form-field">
+                <label class="form-field__label" for="event-description">Description</label>
+                <textarea class="form-field__control form-field__control--multiline" id="event-description" rows="4" placeholder="What are you planning? Share the details your group should know." maxlength="2000"></textarea>
+              </div>
+              <div class="form-field">
+                <label class="form-field__label" for="event-location">Location</label>
+                <input class="form-field__control" id="event-location" type="text" placeholder="e.g. Phoenix Lake, Dortmund" maxlength="255" />
+                <p class="form-field__hint">Add a meeting point or leave it open for now.</p>
+              </div>
+              <fieldset class="event-form__dates">
+                <legend class="event-form__dates-title">Date &amp; time</legend>
+                <p class="event-form__dates-description">Choose when your event starts and ends.</p>
+                <div class="event-form__date-grid">
+                  <div class="form-field"><label class="form-field__label" for="event-start">Start <span class="form-field__required" aria-hidden="true">*</span></label><input class="form-field__control" id="event-start" type="datetime-local" required /></div>
+                  <div class="form-field"><label class="form-field__label" for="event-end">End <span class="form-field__required" aria-hidden="true">*</span></label><input class="form-field__control" id="event-end" type="datetime-local" required /></div>
+                </div>
+                <p class="event-form__dates-hint">The end time should be after the start time.</p>
+              </fieldset>
+              <div class="event-form__actions">
+                <a class="btn" href="events.html">Cancel</a>
+                <button class="btn btn--primary" type="submit">Create event <span class="btn__arrow" aria-hidden="true">→</span></button>
+              </div>
+              <p class="event-form__note">Prototype only — selecting “Create event” returns to My Events without saving anything.</p>
+            </form>
+          </section>
+
+          <aside class="create-event-page__side" aria-label="Event planning tips">
+            <section class="planning-tip">
+              <span class="planning-tip__icon" aria-hidden="true">✦</span>
+              <h2 class="planning-tip__title">Make a plan together</h2>
+              <p class="planning-tip__description">Start with the essentials. Once your event is set up, your group can coordinate the rest.</p>
+              <ul class="planning-tip__list">
+                <li class="planning-tip__item"><span class="planning-tip__check" aria-hidden="true">✓</span>Invite participants</li>
+                <li class="planning-tip__item"><span class="planning-tip__check" aria-hidden="true">✓</span>Assign tasks</li>
+                <li class="planning-tip__item"><span class="planning-tip__check" aria-hidden="true">✓</span>Find a time that works</li>
+              </ul>
+            </section>
+            <section class="info-card">
+              <h3 class="info-card__title">Good to know</h3>
+              <p class="info-card__description">Your event will be associated with the group you select. Participants and availability polls are managed separately.</p>
+            </section>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

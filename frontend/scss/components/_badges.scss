@@ -1,0 +1,18 @@
+// ==========================================================================
+// Badges and dots
+// ==========================================================================
+
+@use '../base/styles' as base;
+
+// Pill shaped label (counter, status). The look is defined in the badge mixin
+// because .nav__badge and .list-item__badge are variants of it.
+.badge {
+  @include base.badge;
+}
+
+.dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: base.$accent;
+}

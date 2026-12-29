@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Home – PlanTogether</title>
+  <link rel="stylesheet" href="generated-styles/style.css" />
+</head>
+
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <a class="sidebar__header" href="index.html">
+        <span class="sidebar__icon" aria-hidden="true">P</span>
+        <span class="sidebar__title">PlanTogether</span>
+      </a>
+
+      <nav class="nav" aria-label="Workspace">
+        <h2 class="nav__title">Your workspace</h2>
+
+        <ul class="nav__list">
+          <li class="nav__item">
+            <a class="nav__link nav__link--active" href="index.html">
+              <span class="nav__icon" aria-hidden="true">⌂</span>
+              Home
+            </a>
+          </li>
+
+          <li class="nav__item">
+            <a class="nav__link" href="invitations.html">
+              <span class="nav__icon" aria-hidden="true">✉</span>
+              My Invitations
+              <span class="nav__badge">3</span>
+            </a>
+          </li>
+
+          <li class="nav__item">
+            <a class="nav__link" href="events.html">
+              <span class="nav__icon" aria-hidden="true">▦</span>
+              My Events
+            </a>
+          </li>
+
+          <li class="nav__item">
+            <a class="nav__link" href="tasks.html">
+              <span class="nav__icon" aria-hidden="true">✓</span>
+              My Tasks
+              <span class="nav__badge">3</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <nav class="nav" aria-label="Groups">
+        <h2 class="nav__title">Your groups</h2>
+
+        <ul class="nav__list">
+          <li class="nav__item">
+            <a class="nav__link" href="group.html">
+              <span class="nav__group-icon" aria-hidden="true">W</span>
+              Walking Bugs
+              <span class="dot ml-auto"></span>
+            </a>
+          </li>
+
+          <li class="nav__item">
+            <a class="nav__link" href="#">
+              <span class="nav__group-icon" aria-hidden="true">C</span>
+              Chaos Troup
+            </a>
+          </li>
+
+          <li class="nav__item">
+            <a class="nav__link" href="#">
+              <span class="nav__group-icon" aria-hidden="true">B</span>
+              ByteSquad
+            </a>
+          </li>
+
+          <li class="nav__item">
+            <a class="nav__link" href="#">
+              <span class="nav__group-icon" aria-hidden="true">G</span>
+              GTA VI Delayers
+            </a>
+          </li>
+        </ul>
+
+        <a class="nav__action" href="create-group.html">+ Create group</a>
+      </nav>
+
+      <div class="user-info">
+        <span class="user-info__avatar" aria-hidden="true">U</span>
+
+        <span class="user-info__content">
+          <strong class="user-info__name">User Name</strong>
+          <span class="user-info__subtext">Personal account</span>
+        </span>
+      </div>
+    </aside>
+
+    <div class="main-col">
+      <header class="topbar">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <ol class="breadcrumb__list">
+            <li class="breadcrumb__item"><a class="breadcrumb__link" href="index.html">Workspace</a></li>
+            <li class="breadcrumb__item"><a class="breadcrumb__link breadcrumb__link--active" href="#" aria-current="location">Home</a></li>
+          </ol>
+        </nav>
+
+        <div class="topbar__actions">
+          <time class="topbar__date" datetime="2026-06-18">Thursday, June 18, 2026</time>
+
+          <button
+            class="btn btn-icon size-md text-muted"
+            type="button"
+            aria-label="Notifications"
+          >
+            <svg
+              class="icon"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path d="M18 9a6 6 0 0 0-12 0v4l-2 3h16l-2-3z" />
+              <path d="M10 19a2 2 0 0 0 4 0" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="stack">
+        <header class="row row-between row-bottom row-collapse">
+          <div class="stack gap-1">
+            <p class="text-meta">Let's make something great together</p>
+            <h1 class="text-2xl">Welcome back, User.</h1>
+          </div>
+
+          <a class="btn btn--primary" href="#">Create group</a>
+        </header>
+
+        <section class="grid" aria-label="Overview">
+          
+          <a class="card card-link" href="events.html">
+            <div class="row">
+              <span class="tile size-lg text-lg text-muted" aria-hidden="true">▦</span>
+  
+              <span class="stack gap-0 grow">
+                <span class="text-muted">Upcoming events</span>
+                <strong class="text-2xl">3</strong>
+                <span class="text-meta">Events on your calendar</span>
+              </span>
+  
+              <span class="text-muted self-start" aria-hidden="true">↗</span>
+            </div>
+          </a>
+
+          <a class="card card-link" href="tasks.html">
+            <div class="row">
+              <span class="tile size-lg text-lg text-muted" aria-hidden="true">✓</span>
+
+              <span class="stack gap-0 grow">
+                <span class="text-muted">Open tasks</span>
+                <strong class="text-2xl">3</strong>
+                <span class="text-meta">Tasks waiting for you</span>
+              </span>
+
+              <span class="text-muted self-start" aria-hidden="true">↗</span>
+            </div>
+          </a>
+
+          <a class="card card-link" href="group.html">
+            <div class="row">
+              <span class="tile size-lg text-lg text-muted" aria-hidden="true">●</span>
+  
+              <span class="stack gap-0 grow">
+                <span class="text-muted">Your groups</span>
+                <strong class="text-2xl">4</strong>
+                <span class="text-meta">Groups you are a member of</span>
+              </span>
+              <span class="text-muted self-start" aria-hidden="true">↗</span>
+            </div>
+          </a>
+        </section>
+
+        <div class="grid">
+          <section class="card stack gap-4" aria-labelledby="feed-title">
+            <h2 class="text-lg" id="feed-title">Activity feed</h2>
+
+            <ul class="divided">
+              <li class="row row-top gap-3">
+                <span class="tile avatar" aria-hidden="true">J</span>
+
+                <div class="stack gap-0">
+                  <p class="text-medium">Jamie added a new task</p>
+                  <p class="text-meta">Sunday trail &amp; coffee</p>
+                  <p class="text-meta">5 minutes ago</p>
+                </div>
+              </li>
+
+              <li class="row row-top gap-3">
+                <span class="tile avatar" aria-hidden="true">T</span>
+
+                <div class="stack gap-0">
+                  <p class="text-medium">Taylor joined your event</p>
+                  <p class="text-meta">The very serious game night</p>
+                  <p class="text-meta">30 minutes ago</p>
+                </div>
+              </li>
+
+              <li class="row row-top gap-3">
+                <span class="tile avatar" aria-hidden="true">M</span>
+
+                <div class="stack gap-0">
+                  <p class="text-medium">Morgan updated an event</p>
+                  <p class="text-meta">A weekend out of town</p>
+                  <p class="text-meta">1 hour ago</p>
+                </div>
+              </li>
+
+              <li class="row row-top gap-3">
+                <span class="tile avatar" aria-hidden="true">U</span>
+
+                <div class="stack gap-0">
+                  <p class="text-medium">You completed a task</p>
+                  <p class="text-meta">Sunday trail &amp; coffee</p>
+                  <p class="text-meta">2 hours ago</p>
+                </div>
+              </li>
+
+              <li class="row row-top gap-3">
+                <span class="tile avatar" aria-hidden="true">A</span>
+
+                <div class="stack gap-0">
+                  <p class="text-medium">Alex left a comment</p>
+                  <p class="text-meta">Birthday Party</p>
+                  <p class="text-meta">3 hours ago</p>
+                </div>
+              </li>
+
+              <li class="text-meta">You're all caught up</li>
+            </ul>
+          </section>
+
+          <section class="card stack gap-4" aria-labelledby="tasks-title">
+            <div class="row row-between row-baseline">
+              <h2 class="text-lg" id="tasks-title">Open tasks</h2>
+              <a class="link" href="tasks.html">View all →</a>
+            </div>
+
+            <h3 class="text-label">Your tasks</h3>
+
+            <ul class="divided">
+              <li>
+                <label class="task row row-top gap-3">
+                  <input class="checkbox" type="checkbox" />
+
+                  <span class="stack gap-0 grow">
+                    <span class="task-title text-medium">Find a good coffee spot</span>
+                    <span class="text-meta">Sunday trail &amp; coffee</span>
+                    <span class="text-meta">Tomorrow</span>
+                  </span>
+                </label>
+              </li>
+
+              <li>
+                <label class="task row row-top gap-3">
+                  <input class="checkbox" type="checkbox" />
+
+                  <span class="stack gap-0 grow">
+                    <span class="task-title text-medium">Bring a picnic blanket</span>
+                    <span class="text-meta">Sunday trail &amp; coffee</span>
+                    <span class="text-meta">Jun 21</span>
+                  </span>
+                </label>
+              </li>
+
+              <li>
+                <label class="task row row-top gap-3">
+                  <input class="checkbox" type="checkbox" />
+
+                  <span class="stack gap-0 grow">
+                    <span class="task-title text-medium">Pick up snacks &amp; drinks</span>
+                    <span class="text-meta">The very serious game night</span>
+                    <span class="text-meta">Jun 26</span>
+                  </span>
+                </label>
+              </li>
+
+              <li>
+                <label class="task row row-top gap-3">
+                  <input
+                    class="checkbox"
+                    type="checkbox"
+                    checked
+                  />
+
+                  <span class="stack gap-0 grow">
+                    <span class="task-title text-medium">Share the trail route</span>
+                    <span class="text-meta">Sunday trail &amp; coffee</span>
+                  </span>
+                </label>
+              </li>
+            </ul>
+
+            <div class="stack gap-2">
+              <progress
+                value="1"
+                max="4"
+                aria-label="Task progress"
+              >
+                25%
+              </progress>
+
+              <p class="row row-between text-meta">
+                <span>1 of 4 tasks completed</span>
+                <span>25%</span>
+              </p>
+            </div>
+          </section>
+
+          <div class="stack">
+            <section class="card stack gap-4" aria-labelledby="calendar-title">
+              <div class="row row-between">
+                <h2 class="text-lg" id="calendar-title">June 2026</h2>
+
+                <div class="row gap-1">
+                  <button
+                    class="btn btn-icon size-md text-muted"
+                    type="button"
+                    aria-label="Previous month"
+                  >
+                    ‹
+                  </button>
+
+                  <button
+                    class="btn btn-icon size-md text-muted"
+                    type="button"
+                    aria-label="Next month"
+                  >
+                    ›
+                  </button>
+                </div>
+              </div>
+
+              <table class="calendar">
+                <thead class="text-label">
+                  <tr>
+                    <th scope="col">M</th>
+                    <th scope="col">T</th>
+                    <th scope="col">W</th>
+                    <th scope="col">T</th>
+                    <th scope="col">F</th>
+                    <th scope="col">S</th>
+                    <th scope="col">S</th>
+                  </tr>
+                </thead>
+
+                <tbody>
+                  <tr>
+                    <td><span class="tile tile-round cal-day">1</span></td>
+                    <td><span class="tile tile-round cal-day">2</span></td>
+                    <td><span class="tile tile-round cal-day">3</span></td>
+                    <td><span class="tile tile-round cal-day">4</span></td>
+                    <td><span class="tile tile-round cal-day">5</span></td>
+                    <td><span class="tile tile-round cal-day">6</span></td>
+                    <td><span class="tile tile-round cal-day">7</span></td>
+                  </tr>
+
+                  <tr>
+                    <td><span class="tile tile-round cal-day">8</span></td>
+                    <td><span class="tile tile-round cal-day">9</span></td>
+                    <td><span class="tile tile-round cal-day">10</span></td>
+                    <td><span class="tile tile-round cal-day">11</span></td>
+                    <td><span class="tile tile-round cal-day">12</span></td>
+                    <td><span class="tile tile-round cal-day">13</span></td>
+                    <td><span class="tile tile-round cal-day">14</span></td>
+                  </tr>
+
+                  <tr>
+                    <td><span class="tile tile-round cal-day">15</span></td>
+                    <td><span class="tile tile-round cal-day">16</span></td>
+                    <td><span class="tile tile-round cal-day">17</span></td>
+                    <td><span class="tile tile-round cal-day is-today">18</span></td>
+                    <td><span class="tile tile-round cal-day">19</span></td>
+                    <td><span class="tile tile-round cal-day">20</span></td>
+                    <td><a class="tile tile-round cal-day has-event" href="events.html">21</a></td>
+                  </tr>
+
+                  <tr>
+                    <td><span class="tile tile-round cal-day">22</span></td>
+                    <td><span class="tile tile-round cal-day">23</span></td>
+                    <td><span class="tile tile-round cal-day">24</span></td>
+                    <td><span class="tile tile-round cal-day">25</span></td>
+                    <td><a class="tile tile-round cal-day has-event" href="events.html">26</a></td>
+                    <td><span class="tile tile-round cal-day">27</span></td>
+                    <td><span class="tile tile-round cal-day">28</span></td>
+                  </tr>
+
+                  <tr>
+                    <td><span class="tile tile-round cal-day">29</span></td>
+                    <td><span class="tile tile-round cal-day">30</span></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                  </tr>
+                </tbody>
+              </table>
+            </section>
+
+            <section class="stack gap-4" aria-labelledby="next-title">
+              <div class="row row-between row-baseline">
+                <h2 class="text-lg" id="next-title">Coming up next</h2>
+                <a class="link" href="events.html">View all →</a>
+              </div>
+
+              <ul class="stack">
+                <li>
+                  <a class="card card-link" href="group.html">
+                    <div class="row">
+                      <time
+                        class="tile size-xl"
+                        datetime="2026-06-21"
+                      >
+                        <span class="text-xs text-muted">Jun</span>
+                        <span class="text-xl text-bold">21</span>
+                      </time>
+  
+                      <div class="stack gap-0 grow">
+                        <h3>Sunday trail &amp; coffee</h3>
+                        <p class="text-meta">Sunday · 9:00 AM</p>
+                      </div>
+  
+                      <span class="badge tone-accent">Confirmed</span>
+                    </div>
+                  </a>
+                </li>
+
+                <li>
+                  <a class="card card-link" href="events.html">
+                    <div class="row">
+                      <time
+                        class="tile size-xl"
+                        datetime="2026-06-26"
+                      >
+                        <span class="text-xs text-muted">Jun</span>
+                        <span class="text-xl text-bold">26</span>
+                      </time>
+  
+                      <div class="stack gap-0 grow">
+                        <h3>The very serious game night</h3>
+                        <p class="text-meta">Friday · 7:00 PM</p>
+                      </div>
+  
+                      <span class="badge tone-accent">Confirmed</span>
+                    </div>
+                  </a>
+                </li>
+
+                <li>
+                  <a class="card card-link" href="events.html">
+                    <div class="row">
+                      <span class="tile size-xl">
+                        <span class="text-xs text-muted">Jul</span>
+                        <span class="text-xl text-bold">?</span>
+                      </span>
+  
+                      <div class="stack gap-0 grow">
+                        <h3>A weekend out of town</h3>
+                        <p class="text-meta">Date not finalized</p>
+                      </div>
+  
+                      <span class="badge tone-warn">Planning</span>
+                    </div>
+                  </a>
+                </li>
+              </ul>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+
+</html>

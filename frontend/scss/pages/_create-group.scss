@@ -1,0 +1,166 @@
+
+/*
+ * Create Group page.
+ *
+ * Uses shared form styles through Sass modules.
+ * BEM nesting preserves the original class names.
+ * Mixins prevent repeated card and layout declarations.
+ */
+
+@use "../base/styles" as base;
+
+/* Page Layout */
+.create-group-page {
+  @include base.flex-column(var(--space-5));
+
+  max-width: base.$form-page-max-width;
+  width: 100%;
+
+  &__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) base.$form-aside-width;
+    gap: var(--space-5);
+    align-items: start;
+  }
+
+  &__side {
+    @include base.flex-column(var(--space-4));
+  }
+}
+
+/* Group Form */
+.group-form {
+  min-width: 0;
+  overflow: hidden;
+
+  @include base.surface-panel;
+
+  &__header {
+    @include base.form-header;
+  }
+
+  &__title {
+    font-size: var(--text-lg);
+    margin-bottom: 0.2rem;
+  }
+
+  &__subtitle {
+    color: var(--muted);
+    font-size: var(--text-sm);
+  }
+
+  &__step {
+    @include base.centered-icon;
+
+    flex: none;
+    width: 2.65rem;
+    height: 2.65rem;
+    border-radius: var(--radius);
+    background: var(--accent-soft);
+    color: var(--accent-dark);
+    font-weight: 700;
+  }
+
+  &__body {
+    @include base.flex-column(var(--space-5));
+    padding: var(--space-5);
+  }
+
+  &__actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    border-top: 1px solid var(--line);
+    padding-top: var(--space-5);
+  }
+
+  &__note {
+    @include base.helper-text(base.$text-xs, 1.5);
+    text-align: right;
+  }
+}
+
+/* Group Preview */
+.group-preview {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px dashed var(--accent-line);
+  border-radius: var(--radius);
+  background: var(--accent-soft);
+
+  &__icon {
+    @include base.centered-icon;
+
+    width: 3rem;
+    height: 3rem;
+    flex: 0 0 3rem;
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--accent-dark);
+    font-size: var(--text-xl);
+    font-weight: 700;
+  }
+
+  &__eyebrow,
+  &__description {
+    color: var(--muted);
+    font-size: var(--text-sm);
+  }
+
+  &__title {
+    margin: 0.2rem 0;
+    font-size: var(--text-base);
+  }
+}
+
+/* Active navigation state */
+.nav__action--active {
+  color: var(--accent-dark);
+  font-weight: 700;
+}
+
+/* Tablet */
+@include base.respond-below(base.$bp-form-tablet) {
+  .create-group-page {
+    &__layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    &__side {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+}
+
+/* Mobile */
+@include base.respond-below(base.$bp-form-phone) {
+  .create-group-page {
+    &__side {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .group-form {
+    &__header,
+    &__body {
+      padding: var(--space-4);
+    }
+
+    &__actions {
+      justify-content: stretch;
+
+      .btn {
+        flex: 1;
+      }
+    }
+
+    &__note {
+      text-align: left;
+    }
+  }
+}

@@ -1,0 +1,252 @@
+
+// ============================================================
+// PlanTogether - Participant & Invitation Management
+// Lab 02: BEM and Sass
+//
+// Blocks:
+//   event-invitations
+//   event-invitation
+//   participant-manager
+//
+// Design decisions:
+// - Reuse team variables and mixins.
+// - Use BEM modifiers for invitation/attendance states.
+// - Keep styles scoped to this subsystem.
+// - Use @use rather than deprecated @import.
+// ============================================================
+
+@use "../base/styles" as base;
+
+// ------------------------------------------------------------
+// Reusable mixin: participation status
+// ------------------------------------------------------------
+
+// The same status appearance is needed in both views.
+// A mixin avoids repeating its styling declarations.
+@mixin participation-status($background, $foreground) {
+  @include base.badge($background, $foreground);
+  text-align: center;
+}
+
+// ============================================================
+// BLOCK: Event Invitations section
+// ============================================================
+
+.event-invitations {
+  @include base.flex-column(base.$space-3);
+
+  &__heading {
+    font-size: base.$text-lg;
+    font-weight: 600;
+  }
+
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(
+      auto-fit,
+      minmax(min(100%, 20rem), 1fr)
+    );
+    gap: base.$space-4;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+}
+
+// ============================================================
+// BLOCK: Individual Event Invitation
+// ============================================================
+
+.event-invitation {
+  @include base.flex-row(base.$space-4, center);
+
+  min-width: 0;
+  flex-wrap: wrap;
+
+  &__icon {
+    color: base.$accent-dark;
+    background: base.$accent-soft;
+    font-weight: 600;
+  }
+
+  &__content {
+    @include base.flex-column(base.$space-1);
+
+    flex: 1 1 12rem;
+    min-width: 0;
+  }
+
+  &__title {
+    font-size: base.$text-base;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  &__details {
+    @include base.text-meta;
+    line-height: 1.5;
+  }
+
+  &__actions {
+    @include base.flex-row(base.$space-2);
+    flex: none;
+  }
+
+  // Ensure hidden actions stay hidden despite flex styling.
+  &__actions[hidden] {
+    display: none;
+  }
+
+  &__status {
+    // Base appearance shared by all status modifiers.
+    @include base.badge;
+
+    &--pending {
+      @include participation-status(
+        base.$warn-soft,
+        base.$warn-ink
+      );
+    }
+
+    &--confirmed {
+      @include participation-status(
+        base.$accent-soft,
+        base.$accent-dark
+      );
+    }
+
+    &--declined {
+      @include participation-status(
+        base.$soft,
+        base.$muted
+      );
+    }
+  }
+}
+
+// ============================================================
+// BLOCK: Participant Management
+// ============================================================
+
+.participant-manager {
+  @include base.flex-column(base.$space-4);
+
+  min-width: 0;
+
+  &__header {
+    @include base.flex-column(base.$space-1);
+  }
+
+  &__title {
+    font-size: base.$text-lg;
+    font-weight: 600;
+  }
+
+  &__description {
+    @include base.text-meta;
+    line-height: 1.5;
+  }
+
+  &__list {
+    @include base.flex-column(0);
+
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  &__item {
+    @include base.flex-row(base.$space-3);
+
+    justify-content: space-between;
+    flex-wrap: wrap;
+    padding: base.$space-3 0;
+    border-bottom: 1px solid base.$line;
+
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+
+  &__name {
+    font-weight: 500;
+  }
+
+  &__status {
+    // Uses the same styling concept as event invitations.
+    @include base.badge;
+
+    &--pending {
+      @include participation-status(
+        base.$warn-soft,
+        base.$warn-ink
+      );
+    }
+
+    &--confirmed {
+      @include participation-status(
+        base.$accent-soft,
+        base.$accent-dark
+      );
+    }
+
+    &--declined {
+      @include participation-status(
+        base.$soft,
+        base.$muted
+      );
+    }
+  }
+
+  &__form {
+    @include base.flex-column(base.$space-3);
+  }
+
+  &__field {
+    @include base.flex-column(base.$space-2);
+  }
+
+  &__label {
+    font-weight: 600;
+    font-size: base.$text-sm;
+  }
+
+  &__select {
+    width: 100%;
+    min-width: 0;
+    padding: base.$space-3;
+    border: 1px solid base.$line;
+    border-radius: base.$radius-sm;
+    background: base.$surface;
+    color: base.$ink;
+
+    &:focus-visible {
+      outline: 2px solid base.$accent;
+      outline-offset: 2px;
+    }
+  }
+
+  &__actions {
+    @include base.flex-row(base.$space-2);
+  }
+}
+
+// ------------------------------------------------------------
+// Responsive layout
+// ------------------------------------------------------------
+
+@include base.respond-below(base.$bp-tablet) {
+  .event-invitation {
+    align-items: flex-start;
+
+    &__actions {
+      width: 100%;
+      justify-content: flex-start;
+    }
+  }
+
+  .participant-manager {
+    &__item {
+      gap: base.$space-2;
+    }
+  }
+}

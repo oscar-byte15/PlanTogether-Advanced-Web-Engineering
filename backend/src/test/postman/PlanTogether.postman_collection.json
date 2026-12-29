@@ -1,0 +1,1092 @@
+{
+  "info": {
+    "name": "PlanTogether - Events and Groups - Lab 5",
+    "description": "Run the whole collection in order on localhost:8080, one iteration. Creates one group and one event per successful run. The event stays cancelled. No cleanup or deletion. IDs are local to the run.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "01 Create study group",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8080/api/groups",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Study group {{ptRun}}\",\n  \"description\": \"PlanTogether API demo\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.variables.set('ptRun',Date.now().toString());",
+              "const date = new Date(Date.now()+30*86400000).toISOString().slice(0,10);",
+              "pm.variables.set('ptStart', date+'T10:00:00');",
+              "pm.variables.set('ptEnd', date+'T12:00:00');",
+              "pm.variables.set('ptGroup','unset');",
+              "pm.variables.set('ptEvent','unset');"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"201 · Create study group\", function () {",
+              "  pm.response.to.have.status(201);",
+              "  const get = k => pm.variables.get(\"pt\"+k);",
+              "  const eq = (a,b) => pm.expect(a).to.eql(b);",
+              "  pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+              "  const data = pm.response.json();",
+              "  eq(data.name,'Study group '+get('Run')); pm.expect(data.createdAt).to.be.a('string'); pm.variables.set('ptCreated',data.createdAt); pm.expect(data.id).to.match(/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i);",
+              "  eq(pm.response.headers.get('Location'),'/api/groups/'+data.id);",
+              "  pm.variables.set('ptGroup',data.id);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 Find new group in list",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/groups",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"200 · Find new group in list\", function () {",
+              "  pm.response.to.have.status(200);",
+              "  const get = k => pm.variables.get(\"pt\"+k);",
+              "  const eq = (a,b) => pm.expect(a).to.eql(b);",
+              "  pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+              "  const data = pm.response.json();",
+              "  eq(data.some(x=>x.id===get('Group')),true);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 Read group as XML",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/groups/{{ptGroup}}",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/xml"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"200 · Read group as XML\", function () {",
+              "  pm.response.to.have.status(200);",
+              "  const get = k => pm.variables.get(\"pt\"+k);",
+              "  const eq = (a,b) => pm.expect(a).to.eql(b);",
+              "  pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/xml\");",
+              "  ",
+              "  pm.expect(pm.response.text()).to.include('<id>'+get('Group')+'</id>');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 Create future event with XML",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8080/api/groups/{{ptGroup}}/events",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/xml"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "<CreateEventRequest><title>Workshop {{ptRun}}</title><description>Practice REST</description><location>Library</location><startDate>{{ptStart}}</startDate><endDate>{{ptEnd}}</endDate></CreateEventRequest>"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"201 · Create future event with XML\", function () {",
+              "  pm.response.to.have.status(201);",
+              "  const get = k => pm.variables.get(\"pt\"+k);",
+              "  const eq = (a,b) => pm.expect(a).to.eql(b);",
+              "  pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+              "  const data = pm.response.json();",
+              "  eq(data.groupId,get('Group')); eq(data.status,'ACTIVE'); eq(data.title,'Workshop '+get('Run')); pm.expect(data.id).to.match(/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i);",
+              "  eq(pm.response.headers.get('Location'),'/api/events/'+data.id);",
+              "  pm.variables.set('ptEvent',data.id);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 Update group using XML",
+      "request": {
+        "method": "PUT",
+        "url": "http://localhost:8080/api/groups/{{ptGroup}}",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/xml"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "<UpdateGroupRequest><name>Updated {{ptRun}}</name><description>PlanTogether API demo</description></UpdateGroupRequest>"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"200 · Update group using XML\", function () {",
+              "  pm.response.to.have.status(200);",
+              "  const get = k => pm.variables.get(\"pt\"+k);",
+              "  const eq = (a,b) => pm.expect(a).to.eql(b);",
+              "  pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+              "  const data = pm.response.json();",
+              "  eq(data.id,get('Group')); eq(data.createdAt,get('Created')); eq(data.name,'Updated '+get('Run'));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "06 Read updated group",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/groups/{{ptGroup}}",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"200 · Read updated group\", function () {",
+              "  pm.response.to.have.status(200);",
+              "  const get = k => pm.variables.get(\"pt\"+k);",
+              "  const eq = (a,b) => pm.expect(a).to.eql(b);",
+              "  pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+              "  const data = pm.response.json();",
+              "  eq(data.id,get('Group')); eq(data.createdAt,get('Created')); eq(data.name,'Updated '+get('Run'));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "07 Verify event still belongs to group",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/groups/{{ptGroup}}/events",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"200 · Verify event still belongs to group\", function () {",
+              "  pm.response.to.have.status(200);",
+              "  const get = k => pm.variables.get(\"pt\"+k);",
+              "  const eq = (a,b) => pm.expect(a).to.eql(b);",
+              "  pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+              "  const data = pm.response.json();",
+              "  eq(data.map(x=>x.id),[get('Event')]);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "08 Update event with JSON and receive XML",
+      "request": {
+        "method": "PUT",
+        "url": "http://localhost:8080/api/events/{{ptEvent}}",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/xml"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Workshop {{ptRun}}\",\n  \"description\": \"Practice REST\",\n  \"location\": \"Room 42\",\n  \"startDate\": \"{{ptStart}}\",\n  \"endDate\": \"{{ptEnd}}\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"200 · Update event with JSON and receive XML\", function () {",
+              "  pm.response.to.have.status(200);",
+              "  const get = k => pm.variables.get(\"pt\"+k);",
+              "  const eq = (a,b) => pm.expect(a).to.eql(b);",
+              "  pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/xml\");",
+              "  ",
+              "  pm.expect(pm.response.text()).to.include('<location>Room 42</location>');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "09 Read updated event",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/events/{{ptEvent}}",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"200 · Read updated event\", function () {",
+              "  pm.response.to.have.status(200);",
+              "  const get = k => pm.variables.get(\"pt\"+k);",
+              "  const eq = (a,b) => pm.expect(a).to.eql(b);",
+              "  pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+              "  const data = pm.response.json();",
+              "  eq(data.id,get('Event')); eq(data.groupId,get('Group')); eq(data.location,'Room 42');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "10 Repeat identical update",
+      "request": {
+        "method": "PUT",
+        "url": "http://localhost:8080/api/events/{{ptEvent}}",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Workshop {{ptRun}}\",\n  \"description\": \"Practice REST\",\n  \"location\": \"Room 42\",\n  \"startDate\": \"{{ptStart}}\",\n  \"endDate\": \"{{ptEnd}}\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"200 · Repeat identical update\", function () {",
+              "  pm.response.to.have.status(200);",
+              "  const get = k => pm.variables.get(\"pt\"+k);",
+              "  const eq = (a,b) => pm.expect(a).to.eql(b);",
+              "  pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+              "  const data = pm.response.json();",
+              "  eq(data.id,get('Event')); eq(data.groupId,get('Group')); eq(data.location,'Room 42');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "11 Find event in upcoming list",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/events?upcoming=true",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"200 · Find event in upcoming list\", function () {",
+              "  pm.response.to.have.status(200);",
+              "  const get = k => pm.variables.get(\"pt\"+k);",
+              "  const eq = (a,b) => pm.expect(a).to.eql(b);",
+              "  pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+              "  const data = pm.response.json();",
+              "  eq(data.some(x=>x.id===get('Event')),true);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "12 Reject blank group name",
+      "request": {
+        "method": "PUT",
+        "url": "http://localhost:8080/api/groups/{{ptGroup}}",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"   \"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"400 · Reject blank group name\", function () {",
+              "  pm.response.to.have.status(400);",
+              "  const get = k => pm.variables.get(\"pt\"+k);",
+              "  const eq = (a,b) => pm.expect(a).to.eql(b);",
+              "  ",
+              "  ",
+              "  eq(pm.response.json().detail,'Group name cannot be empty');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "13 Reject group name over 150",
+      "request": {
+        "method": "PUT",
+        "url": "http://localhost:8080/api/groups/{{ptGroup}}",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"400 · Reject group name over 150\", function () {",
+              "  pm.response.to.have.status(400);",
+              "  const get = k => pm.variables.get(\"pt\"+k);",
+              "  const eq = (a,b) => pm.expect(a).to.eql(b);",
+              "  ",
+              "  ",
+              "  ",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "14 Verify group unchanged",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/groups/{{ptGroup}}",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"200 · Verify group unchanged\", function () {",
+              "  pm.response.to.have.status(200);",
+              "  const get = k => pm.variables.get(\"pt\"+k);",
+              "  const eq = (a,b) => pm.expect(a).to.eql(b);",
+              "  pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+              "  const data = pm.response.json();",
+              "  eq(data.id,get('Group')); eq(data.createdAt,get('Created')); eq(data.name,'Updated '+get('Run'));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "15 Reject reversed dates",
+      "request": {
+        "method": "PUT",
+        "url": "http://localhost:8080/api/events/{{ptEvent}}",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Workshop {{ptRun}}\",\n  \"description\": \"Practice REST\",\n  \"location\": \"Room 42\",\n  \"startDate\": \"{{ptEnd}}\",\n  \"endDate\": \"{{ptStart}}\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"400 · Reject reversed dates\", function () {",
+              "  pm.response.to.have.status(400);",
+              "  const get = k => pm.variables.get(\"pt\"+k);",
+              "  const eq = (a,b) => pm.expect(a).to.eql(b);",
+              "  ",
+              "  ",
+              "  eq(pm.response.json().detail,'End date must be after start date');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "16 Reject missing end date",
+      "request": {
+        "method": "PUT",
+        "url": "http://localhost:8080/api/events/{{ptEvent}}",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Workshop {{ptRun}}\",\n  \"description\": \"Practice REST\",\n  \"location\": \"Room 42\",\n  \"startDate\": \"{{ptStart}}\",\n  \"endDate\": null\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"400 · Reject missing end date\", function () {",
+              "  pm.response.to.have.status(400);",
+              "  const get = k => pm.variables.get(\"pt\"+k);",
+              "  const eq = (a,b) => pm.expect(a).to.eql(b);",
+              "  ",
+              "  ",
+              "  ",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "17 Reject long location",
+      "request": {
+        "method": "PUT",
+        "url": "http://localhost:8080/api/events/{{ptEvent}}",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Workshop {{ptRun}}\",\n  \"description\": \"Practice REST\",\n  \"location\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\n  \"startDate\": \"{{ptStart}}\",\n  \"endDate\": \"{{ptEnd}}\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"400 · Reject long location\", function () {",
+              "  pm.response.to.have.status(400);",
+              "  const get = k => pm.variables.get(\"pt\"+k);",
+              "  const eq = (a,b) => pm.expect(a).to.eql(b);",
+              "  ",
+              "  ",
+              "  ",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "18 Reject invalid JSON",
+      "request": {
+        "method": "PUT",
+        "url": "http://localhost:8080/api/events/{{ptEvent}}",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"title\":"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"400 · Reject invalid JSON\", function () {",
+              "  pm.response.to.have.status(400);",
+              "  const get = k => pm.variables.get(\"pt\"+k);",
+              "  const eq = (a,b) => pm.expect(a).to.eql(b);",
+              "  ",
+              "  ",
+              "  ",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "19 Reject plain text input",
+      "request": {
+        "method": "PUT",
+        "url": "http://localhost:8080/api/events/{{ptEvent}}",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "text/plain"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "test"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"415 · Reject plain text input\", function () {",
+              "  pm.response.to.have.status(415);",
+              "  const get = k => pm.variables.get(\"pt\"+k);",
+              "  const eq = (a,b) => pm.expect(a).to.eql(b);",
+              "  ",
+              "  ",
+              "  pm.expect(pm.response.text()).not.to.include('\\\"trace\\\"');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "20 Reject unsupported response format",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/events",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "text/plain"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"406 · Reject unsupported response format\", function () {",
+              "  pm.response.to.have.status(406);",
+              "  const get = k => pm.variables.get(\"pt\"+k);",
+              "  const eq = (a,b) => pm.expect(a).to.eql(b);",
+              "  ",
+              "  ",
+              "  ",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "21 Invalid ID for groups",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/groups/abc",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"400 · Invalid ID for groups\", function () {",
+              "  pm.response.to.have.status(400);",
+              "  const get = k => pm.variables.get(\"pt\"+k);",
+              "  const eq = (a,b) => pm.expect(a).to.eql(b);",
+              "  ",
+              "  ",
+              "  ",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "22 Missing record in groups",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/groups/00000000-0000-0000-0000-000000000000",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"404 · Missing record in groups\", function () {",
+              "  pm.response.to.have.status(404);",
+              "  const get = k => pm.variables.get(\"pt\"+k);",
+              "  const eq = (a,b) => pm.expect(a).to.eql(b);",
+              "  ",
+              "  ",
+              "  eq(pm.response.json().status,404);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "23 Invalid ID for events",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/events/abc",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"400 · Invalid ID for events\", function () {",
+              "  pm.response.to.have.status(400);",
+              "  const get = k => pm.variables.get(\"pt\"+k);",
+              "  const eq = (a,b) => pm.expect(a).to.eql(b);",
+              "  ",
+              "  ",
+              "  ",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "24 Missing record in events",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/events/00000000-0000-0000-0000-000000000000",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"404 · Missing record in events\", function () {",
+              "  pm.response.to.have.status(404);",
+              "  const get = k => pm.variables.get(\"pt\"+k);",
+              "  const eq = (a,b) => pm.expect(a).to.eql(b);",
+              "  ",
+              "  ",
+              "  eq(pm.response.json().status,404);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "25 Cancel event",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8080/api/events/{{ptEvent}}/cancel",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"200 · Cancel event\", function () {",
+              "  pm.response.to.have.status(200);",
+              "  const get = k => pm.variables.get(\"pt\"+k);",
+              "  const eq = (a,b) => pm.expect(a).to.eql(b);",
+              "  pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+              "  const data = pm.response.json();",
+              "  eq(data.id,get('Event')); eq(data.groupId,get('Group')); eq(data.location,'Room 42'); eq(data.status,'CANCELLED');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "26 Repeat cancellation as XML",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8080/api/events/{{ptEvent}}/cancel",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/xml"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"200 · Repeat cancellation as XML\", function () {",
+              "  pm.response.to.have.status(200);",
+              "  const get = k => pm.variables.get(\"pt\"+k);",
+              "  const eq = (a,b) => pm.expect(a).to.eql(b);",
+              "  pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/xml\");",
+              "  ",
+              "  pm.expect(pm.response.text()).to.include('<status>CANCELLED</status>');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "27 Reject editing a cancelled event",
+      "request": {
+        "method": "PUT",
+        "url": "http://localhost:8080/api/events/{{ptEvent}}",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Workshop {{ptRun}}\",\n  \"description\": \"Practice REST\",\n  \"location\": \"Changed\",\n  \"startDate\": \"{{ptStart}}\",\n  \"endDate\": \"{{ptEnd}}\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"409 · Reject editing a cancelled event\", function () {",
+              "  pm.response.to.have.status(409);",
+              "  const get = k => pm.variables.get(\"pt\"+k);",
+              "  const eq = (a,b) => pm.expect(a).to.eql(b);",
+              "  ",
+              "  ",
+              "  eq(pm.response.json().detail,'Cancelled events cannot be edited');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "28 Verify cancelled event stayed unchanged",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/events/{{ptEvent}}",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"200 · Verify cancelled event stayed unchanged\", function () {",
+              "  pm.response.to.have.status(200);",
+              "  const get = k => pm.variables.get(\"pt\"+k);",
+              "  const eq = (a,b) => pm.expect(a).to.eql(b);",
+              "  pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+              "  const data = pm.response.json();",
+              "  eq(data.id,get('Event')); eq(data.groupId,get('Group')); eq(data.location,'Room 42'); eq(data.status,'CANCELLED');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "29 Exclude cancelled event from upcoming",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/events?upcoming=true",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"200 · Exclude cancelled event from upcoming\", function () {",
+              "  pm.response.to.have.status(200);",
+              "  const get = k => pm.variables.get(\"pt\"+k);",
+              "  const eq = (a,b) => pm.expect(a).to.eql(b);",
+              "  pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+              "  const data = pm.response.json();",
+              "  eq(data.some(x=>x.id===get('Event')),false);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "30 Keep cancelled event in all events",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/events",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"200 · Keep cancelled event in all events\", function () {",
+              "  pm.response.to.have.status(200);",
+              "  const get = k => pm.variables.get(\"pt\"+k);",
+              "  const eq = (a,b) => pm.expect(a).to.eql(b);",
+              "  pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+              "  const data = pm.response.json();",
+              "  eq(data.find(x=>x.id===get('Event')).status,'CANCELLED');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "31 Keep cancelled event in group",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/groups/{{ptGroup}}/events",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"200 · Keep cancelled event in group\", function () {",
+              "  pm.response.to.have.status(200);",
+              "  const get = k => pm.variables.get(\"pt\"+k);",
+              "  const eq = (a,b) => pm.expect(a).to.eql(b);",
+              "  pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+              "  const data = pm.response.json();",
+              "  eq(data.find(x=>x.id===get('Event')).status,'CANCELLED');",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

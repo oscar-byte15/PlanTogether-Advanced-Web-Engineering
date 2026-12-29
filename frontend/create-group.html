@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Create Group – PlanTogether</title>
+  <link rel="stylesheet" href="generated-styles/style.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" aria-label="Sidebar">
+      <a class="sidebar__header" href="index.html">
+        <span class="sidebar__icon" aria-hidden="true">P</span>
+        <span class="sidebar__title">PlanTogether</span>
+      </a>
+
+      <nav class="nav" aria-label="Workspace">
+        <h2 class="nav__title">Your workspace</h2>
+        <ul class="nav__list">
+          <li class="nav__item"><a class="nav__link" href="index.html"><span class="nav__icon" aria-hidden="true">⌂</span>Home</a></li>
+          <li class="nav__item"><a class="nav__link" href="invitations.html"><span class="nav__icon" aria-hidden="true">✉</span>My Invitations<span class="nav__badge">3</span></a></li>
+          <li class="nav__item"><a class="nav__link nav__link--active" href="events.html"><span class="nav__icon" aria-hidden="true">▦</span>My Events</a></li>
+          <li class="nav__item"><a class="nav__link" href="tasks.html"><span class="nav__icon" aria-hidden="true">✓</span>My Tasks<span class="nav__badge">3</span></a></li>
+        </ul>
+      </nav>
+
+      <nav class="nav" aria-label="Groups">
+        <h2 class="nav__title">Your groups</h2>
+        <ul class="nav__list">
+          <li class="nav__item"><a class="nav__link" href="group.html"><span class="nav__group-icon" aria-hidden="true">W</span>Walking Bugs<span class="nav__dot" aria-hidden="true"></span></a></li>
+          <li class="nav__item"><a class="nav__link" href="#"><span class="nav__group-icon" aria-hidden="true">C</span>Chaos Troup</a></li>
+          <li class="nav__item"><a class="nav__link" href="#"><span class="nav__group-icon" aria-hidden="true">B</span>ByteSquad</a></li>
+          <li class="nav__item"><a class="nav__link" href="#"><span class="nav__group-icon" aria-hidden="true">G</span>GTA VI Delayers</a></li>
+        </ul>
+        <a class="nav__action nav__action--active" href="create-group.html" aria-current="page">+ Create group</a>
+      </nav>
+
+      <div class="user-info">
+        <span class="user-info__avatar" aria-hidden="true">U</span>
+        <span class="user-info__content"><strong class="user-info__name">User Name</strong><span class="user-info__subtext">Personal account</span></span>
+      </div>
+    </aside>
+
+    <div class="main-col">
+      <header class="topbar">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <ol class="breadcrumb__list">
+            <li class="breadcrumb__item"><a class="breadcrumb__link" href="index.html">Workspace</a></li>
+            <li class="breadcrumb__item"><span class="breadcrumb__link breadcrumb__link--active" aria-current="page">Create group</span></li>
+          </ol>
+        </nav>
+        <div class="topbar__actions">
+          <time class="topbar__date" datetime="2026-06-18">Thursday, June 18, 2026</time>
+          <button class="btn btn--icon" type="button" aria-label="Notifications">
+            <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0v4l-2 3h16l-2-3z"/><path d="M10 19a2 2 0 0 0 4 0"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="create-group-page">
+        <header class="page-header">
+          <a class="page-header__back" href="index.html">← Back to workspace</a>
+          <p class="page-header__eyebrow">Better plans start with a team</p>
+          <h1 class="page-header__title">Create a new group</h1>
+          <p class="page-header__description">Give your group a name and a little personality. Once it's set up, you can plan events, coordinate tasks, and invite members.</p>
+        </header>
+
+        <div class="create-group-page__layout">
+          <section class="group-form" aria-labelledby="group-form-title">
+            <div class="group-form__header">
+              <span class="group-form__step" aria-hidden="true">01</span>
+              <div class="group-form__heading-content">
+                <h2 class="group-form__title" id="group-form-title">Group details</h2>
+                <p class="group-form__subtitle">Fields marked <span aria-hidden="true">*</span> are required.</p>
+              </div>
+            </div>
+            <!-- Static click prototype: this form does not save a group. -->
+            <form class="group-form__body" action="group.html" method="get">
+              <div class="form-field">
+                <label class="form-field__label" for="group-name">Group name <span class="form-field__required" aria-hidden="true">*</span></label>
+                <input class="form-field__control" id="group-name" type="text" placeholder="e.g. Weekend Explorers" maxlength="150" autocomplete="off" required />
+                <p class="form-field__hint">Choose a name your members will easily recognize.</p>
+              </div>
+              <div class="form-field">
+                <label class="form-field__label" for="group-description">Description</label>
+                <textarea class="form-field__control form-field__control--multiline" id="group-description" rows="5" maxlength="2000" placeholder="What's this group about? What will you plan together?"></textarea>
+                <p class="form-field__hint">A short description helps everyone understand the group's purpose.</p>
+              </div>
+              <div class="group-preview" aria-label="Example group preview">
+                <div class="group-preview__icon" aria-hidden="true">W</div>
+                <div class="group-preview__content">
+                  <p class="group-preview__eyebrow">Example group card</p>
+                  <h3 class="group-preview__title">Weekend Explorers</h3>
+                  <p class="group-preview__description">Your group will appear in the sidebar once created in the finished application.</p>
+                </div>
+              </div>
+              <div class="group-form__actions">
+                <a class="btn" href="index.html">Cancel</a>
+                <button class="btn btn--primary" type="submit">Create group <span class="btn__arrow" aria-hidden="true">→</span></button>
+              </div>
+              <p class="group-form__note">Prototype only — selecting “Create group” opens the example group page without saving anything.</p>
+            </form>
+          </section>
+
+          <aside class="create-group-page__side" aria-label="Group planning tips">
+            <section class="planning-tip">
+              <span class="planning-tip__icon" aria-hidden="true">✦</span>
+              <h2 class="planning-tip__title">Everything starts here</h2>
+              <p class="planning-tip__description">A group is your shared space to organize plans with the people who matter to the event.</p>
+              <ul class="planning-tip__list">
+                <li class="planning-tip__item"><span class="planning-tip__check" aria-hidden="true">✓</span>Plan group events</li>
+                <li class="planning-tip__item"><span class="planning-tip__check" aria-hidden="true">✓</span>Coordinate tasks</li>
+                <li class="planning-tip__item"><span class="planning-tip__check" aria-hidden="true">✓</span>Invite group members</li>
+              </ul>
+            </section>
+            <section class="info-card">
+              <h3 class="info-card__title">Good to know</h3>
+              <p class="info-card__description">Always stay hydrated and work out</p>
+            </section>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

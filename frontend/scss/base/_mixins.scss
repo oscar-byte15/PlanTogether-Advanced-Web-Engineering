@@ -1,0 +1,159 @@
+// ==========================================================================
+// Mixins
+// Reusable stylings
+
+// "Old styling classes" that were used across multiple components or 
+// appeared in many BEM classes 
+// (see the commented-out line in the component style files)
+// ==========================================================================
+
+@use 'variables' as vars;
+
+// --------------------------------------------------------------------------
+// Layout
+// --------------------------------------------------------------------------
+
+@mixin flex-row($gap: vars.$space-4, $align: center) {
+  display: flex;
+  flex-direction: row;
+  align-items: $align;
+  gap: $gap;
+}
+
+@mixin flex-column($gap: vars.$space-5) {
+  display: flex;
+  flex-direction: column;
+  gap: $gap;
+}
+
+// Square box with centered content
+@mixin tile($size: vars.$tile-md, $bg: vars.$soft, $radius: vars.$radius-sm) {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: $size;
+  height: $size;
+  border-radius: $radius;
+  background: $bg;
+  line-height: 1.1;
+}
+
+// --------------------------------------------------------------------------
+// Typography presets
+// --------------------------------------------------------------------------
+
+@mixin text-meta {
+  font-size: vars.$text-sm;
+  color: vars.$muted;
+}
+
+@mixin text-label {
+  font-size: vars.$text-sm;
+  @include text-bold;
+  color: vars.$muted;
+}
+
+@mixin text-2xl {
+  font-size: vars.$text-2xl;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+@mixin text-bold {
+  font-weight: 600;
+}
+
+// --------------------------------------------------------------------------
+// Interactive elements
+// --------------------------------------------------------------------------
+
+// Smooth hover feedback for surfaces (buttons, links, rows).
+@mixin hover-transition {
+  transition:
+    background vars.$transition,
+    border-color vars.$transition;
+}
+
+@mixin muted-link {
+  color: vars.$muted;
+
+  &:hover {
+    color: vars.$ink;
+    text-decoration: underline;
+  }
+}
+
+// Pill shaped label. Colors are variable
+@mixin badge($bg: vars.$soft, $color: vars.$muted) {
+  display: inline-block;
+  padding: vars.$badge-pad;
+  border-radius: vars.$radius-pill;
+  background: $bg;
+  color: $color;
+  font-size: vars.$text-xs;
+  @include text-bold;
+  white-space: nowrap;
+}
+
+// --------------------------------------------------------------------------
+// Media queries
+// --------------------------------------------------------------------------
+
+// Styles that only apply up to the given viewport width.
+@mixin respond-below($breakpoint) {
+  @media (max-width: $breakpoint) {
+    @content;
+  }
+}
+
+@mixin reduced-motion {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+}
+
+
+// ----------------------------------------------------------
+// Shared form-page mixins
+//
+// These declarations are repeated across Create Event
+// and Create Group. Mixins reduce code duplication
+// without coupling selectors together through @extend.
+// ----------------------------------------------------------
+
+// Shared surface appearance for form cards.
+@mixin surface-panel(
+  $radius: vars.$radius,
+  $border-color: var(--line)
+) {
+  background: var(--surface);
+  border: 1px solid $border-color;
+  border-radius: $radius;
+}
+
+// Consistent centering for icons.
+@mixin centered-icon($display: grid) {
+  display: $display;
+  place-items: center;
+}
+
+// Shared form header layout.
+@mixin form-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  border-bottom: 1px solid var(--line);
+}
+
+// Reusable descriptions and helper text.
+@mixin helper-text(
+  $size: vars.$text-sm,
+  $line-height: 1.65
+) {
+  color: var(--muted);
+  font-size: $size;
+  line-height: $line-height;
+}

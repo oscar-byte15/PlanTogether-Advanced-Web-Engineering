@@ -1,0 +1,61 @@
+// ==========================================================================
+// Button stylings
+// ==========================================================================
+
+@use '../base/styles' as base;
+
+.btn {
+  @include base.hover-transition;
+  // inline-flex (not the flex-row mixin): a button must stay inline
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: base.$space-2;
+  padding: 0.55rem base.$space-4;
+  border: 1px solid base.$line;
+  border-radius: base.$radius-sm;
+  background: base.$surface;
+  @include base.text-bold;
+
+  &:hover {
+    background: base.$soft;
+    border-color: base.$line-strong;
+  }
+}
+
+// Filled accent variant
+.btn--primary {
+  background: base.$accent;
+  border-color: base.$accent;
+  color: base.$white;
+
+  &:hover {
+    background: base.$accent-dark;
+    border-color: base.$accent-dark;
+  }
+}
+
+.btn-small {
+  padding: 0.15rem 0.6rem;
+  font-size: base.$text-sm;
+  font-weight: 500;
+}
+
+// Square icon-only button. The size is a custom property because the
+// .size-* helpers choose it per element in the HTML
+// 2.6rem is the default.
+.btn-icon {
+  width: var(--size, 2.6rem);
+  height: var(--size, 2.6rem);
+  padding: 0;
+}
+
+.icon {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

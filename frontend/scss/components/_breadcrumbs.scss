@@ -1,0 +1,29 @@
+// ==========================================================================
+// Breadcrumbs
+// Trail in the top bar: Workspace / Group / Current page.
+// ==========================================================================
+
+@use '../base/styles' as base;
+
+.breadcrumb__list {
+  @include base.flex-row(base.$space-2);
+  flex-wrap: wrap;
+}
+
+// link is muted except the current page
+.breadcrumb__link {
+  &:not(.breadcrumb__link--active) {
+    @include base.muted-link;
+  }
+
+  &--active {
+    @include base.text-bold;
+  }
+}
+
+// Separator between items
+.breadcrumb li + li::before {
+  content: "/";
+  margin-right: base.$space-2;
+  color: base.$muted;
+}

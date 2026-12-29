@@ -1,0 +1,71 @@
+// ==========================================================================
+// Responsive overrides
+// Breakpoint specific rules. Needs to be loaded last!
+// ==========================================================================
+
+@use './base/styles' as base;
+
+// --------------------------------------------------------------------------
+// Small desktops and landscape tablets
+// --------------------------------------------------------------------------
+
+@include base.respond-below(base.$bp-desktop-sm) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .grid-2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .content-narrow {
+    max-width: 100%;
+  }
+}
+
+// --------------------------------------------------------------------------
+// Portrait tablets and phones
+// --------------------------------------------------------------------------
+
+@include base.respond-below(base.$bp-tablet) {
+  :root {
+    --page-pad: 1.25rem;
+  }
+
+  .app {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  // sidebar -> static block at top
+  .sidebar {
+    position: static;
+    height: auto;
+    gap: base.$space-4;
+    border-right: 0;
+    border-bottom: 1px solid base.$line;
+  }
+
+  .user-info {
+    display: none;
+  }
+
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  // row -> column
+  .row-collapse {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+// --------------------------------------------------------------------------
+// Reduced motion
+// --------------------------------------------------------------------------
+
+@include base.reduced-motion {
+  * {
+    transition: none !important;
+  }
+}

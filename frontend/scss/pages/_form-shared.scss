@@ -1,0 +1,200 @@
+
+/*
+ * Shared styling for Create Event and Create Group.
+ *
+ * This module reduces duplicated declarations.
+ * BEM nesting preserves existing HTML selectors.
+ *
+ * Sass variables control fixed dimensions.
+ * CSS custom properties retain runtime theming.
+ */
+
+@use "../base/styles" as base;
+
+/* Sidebar */
+.sidebar {
+  gap: var(--space-4);
+}
+
+/* Navigation */
+.nav {
+  &__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  &__dot {
+    margin-left: auto;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+}
+
+/* Topbar */
+.topbar {
+  &__actions {
+    gap: var(--space-3);
+  }
+}
+
+/* Buttons */
+.btn {
+  &--icon {
+    width: base.$form-icon-button-size;
+    height: base.$form-icon-button-size;
+    padding: 0;
+    color: var(--muted);
+  }
+
+  &__icon {
+    width: base.$form-icon-svg-size;
+    height: base.$form-icon-svg-size;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}
+
+/* Page Header */
+.page-header {
+  @include base.flex-column(0.35rem);
+
+  &__back {
+    align-self: flex-start;
+    margin-bottom: 0.65rem;
+  }
+
+  &__eyebrow {
+    color: var(--muted);
+    font-size: var(--text-sm);
+  }
+
+  &__title {
+    font-size: var(--text-2xl);
+  }
+
+  &__description {
+    color: var(--muted);
+    max-width: 48rem;
+    line-height: 1.6;
+  }
+}
+
+/* Reusable Form Fields */
+.form-field {
+  @include base.flex-column(0.45rem);
+  min-width: 0;
+
+  &__control {
+    display: block;
+    box-sizing: border-box;
+    min-width: 0;
+    width: 100%;
+    padding: 0.65rem 0.85rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    font: inherit;
+    color: var(--ink);
+
+    &--multiline {
+      resize: vertical;
+      min-height: 6.5rem;
+    }
+
+    &--select {
+      cursor: pointer;
+    }
+
+    &::placeholder {
+      color: base.$form-field-placeholder;
+    }
+
+    &:focus {
+      border-color: var(--accent);
+      outline: 3px solid var(--accent-soft);
+      outline-offset: 1px;
+    }
+  }
+
+  &__required {
+    color: var(--accent);
+  }
+
+  &__hint {
+    @include base.helper-text(base.$text-xs, 1.5);
+  }
+}
+
+/* Planning Tip */
+.planning-tip {
+  padding: var(--space-5);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-line);
+  border-radius: var(--radius);
+
+  &__icon {
+    @include base.centered-icon;
+    width: base.$form-icon-button-size;
+    height: base.$form-icon-button-size;
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--accent);
+    font-size: 1.5rem;
+    margin-bottom: var(--space-4);
+  }
+
+  &__title {
+    font-size: var(--text-lg);
+    margin-bottom: var(--space-2);
+  }
+
+  &__description {
+    @include base.helper-text;
+  }
+
+  &__list {
+    @include base.flex-column(var(--space-3));
+    margin-top: var(--space-5);
+    padding: 0;
+    list-style: none;
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-sm);
+    font-weight: 600;
+  }
+
+  &__check {
+    @include base.centered-icon;
+    flex: none;
+    width: 1.4rem;
+    height: 1.4rem;
+    border-radius: 50%;
+    background: var(--surface);
+    color: var(--accent);
+  }
+}
+
+/* Information Card */
+.info-card {
+  padding: var(--space-4);
+  @include base.surface-panel;
+
+  &__title {
+    margin-bottom: var(--space-2);
+    font-size: var(--text-sm);
+  }
+
+  &__description {
+    @include base.helper-text;
+  }
+}

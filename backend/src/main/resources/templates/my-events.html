@@ -1,0 +1,337 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>My Events - PlanTogether</title>
+
+    <!-- Existing team stylesheet -->
+    <link rel="stylesheet"
+          th:href="@{/css/style.css}"
+          href="/css/style.css">
+
+    <!-- Styles for this page only -->
+    <link rel="stylesheet"
+          th:href="@{/css/my-events.css}"
+          href="/css/my-events.css">
+</head>
+
+<body>
+
+<div class="app events-screen">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" aria-label="Sidebar">
+
+        <a class="sidebar__header"
+           th:href="@{/events}"
+           href="/events">
+
+            <span class="sidebar__icon"
+                  aria-hidden="true">P</span>
+
+            <span class="sidebar__title">
+                PlanTogether.
+            </span>
+        </a>
+
+        <!-- WORKSPACE NAVIGATION -->
+        <nav class="nav" aria-label="Your workspace">
+
+            <h2 class="nav__title">
+                Your workspace
+            </h2>
+
+            <ul class="nav__list">
+
+                <li class="nav__item">
+                    <span class="nav__link">
+                        <span class="nav__icon">□</span>
+                        Home
+                    </span>
+                </li>
+
+                <li class="nav__item">
+                    <span class="nav__link">
+                        <span class="nav__icon">□</span>
+                        My Invitations
+                    </span>
+                </li>
+
+                <li class="nav__item">
+                    <a class="nav__link nav__link--active"
+                       th:href="@{/events}"
+                       href="/events"
+                       aria-current="page">
+
+                        <span class="nav__icon">□</span>
+                        My Events
+                    </a>
+                </li>
+
+                <li class="nav__item">
+                    <span class="nav__link">
+                        <span class="nav__icon">□</span>
+                        My Tasks
+                    </span>
+                </li>
+
+            </ul>
+        </nav>
+
+        <!-- GROUP NAVIGATION -->
+        <nav class="nav" aria-label="Your groups">
+
+            <h2 class="nav__title">
+                Your groups
+            </h2>
+
+            <!-- Group names come from GroupService -->
+            <ul class="nav__list"
+                th:if="${!#lists.isEmpty(groups)}">
+
+                <li class="nav__item"
+                    th:each="group : ${groups}">
+
+                    <span class="nav__link">
+
+                        <span class="nav__group-icon"
+                              aria-hidden="true">■</span>
+
+                        <span th:text="${group.name}">
+                            Walking Bugs
+                        </span>
+
+                    </span>
+                </li>
+
+            </ul>
+
+            <p class="events-sidebar__empty"
+               th:if="${#lists.isEmpty(groups)}">
+                No groups yet
+            </p>
+
+            <span class="nav__action events-sidebar__inactive">
+                + Create group
+            </span>
+
+        </nav>
+
+        <!-- USER INFORMATION -->
+        <div class="user-info">
+
+            <span class="user-info__avatar"
+                  aria-hidden="true">
+                U
+            </span>
+
+            <span class="user-info__content">
+
+                <strong class="user-info__name">
+                    User
+                </strong>
+
+                <span class="user-info__subtext">
+                    Personal account
+                </span>
+
+            </span>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-col">
+
+        <!-- TOP BAR -->
+        <header class="topbar">
+
+            <nav class="breadcrumb"
+                 aria-label="Breadcrumb">
+
+                <ol class="breadcrumb__list">
+
+                    <li class="breadcrumb__item">
+                        Workspace
+                    </li>
+
+                    <li class="breadcrumb__item"
+                        aria-hidden="true">
+                        /
+                    </li>
+
+                    <li class="breadcrumb__item"
+                        aria-current="page">
+                        My Events
+                    </li>
+
+                </ol>
+
+            </nav>
+
+            <div class="topbar__actions">
+
+                <time class="topbar__date"
+                      th:datetime="${#temporals.format(today, 'yyyy-MM-dd')}"
+                      th:text="${#temporals.format(today, 'EEEE, MMMM d, yyyy')}">
+
+                    Thursday, June 18, 2026
+
+                </time>
+
+            </div>
+
+        </header>
+
+        <!-- MY EVENTS VIEW -->
+        <main class="page events-page">
+
+            <!-- PAGE HEADER -->
+            <header class="events-page__header">
+
+                <div>
+
+                    <p class="events-page__eyebrow">
+                        Something to look forward to
+                    </p>
+
+                    <h1 class="events-page__title">
+                        My events
+                    </h1>
+
+                </div>
+
+                <!-- Only one server-rendered view is
+                     required for this assignment.
+                     Creating events will be implemented
+                     separately later. -->
+                <button class="events-page__create"
+                        type="button"
+                        disabled
+                        title="Event creation is not part of this view">
+
+                    + Create event
+
+                </button>
+
+            </header>
+
+            <!-- EVENT LIST -->
+            <section aria-label="Event list">
+
+                <!-- Display if no events exist -->
+                <p class="events-page__empty"
+                   th:if="${#lists.isEmpty(events)}">
+
+                    No events yet.
+                    Events added to your database
+                    will appear here.
+
+                </p>
+
+                <!-- Event cards -->
+                <ul class="events-page__grid"
+                    th:if="${!#lists.isEmpty(events)}">
+
+                    <li class="events-card"
+                        th:each="event : ${events}">
+
+                        <article class="events-card__inner">
+
+                            <!-- EVENT DATE -->
+                            <div class="events-card__date"
+                                 aria-hidden="true">
+
+                                <span class="events-card__month"
+                                      th:text="${event.startDate != null ? #temporals.format(event.startDate, 'MMM') : 'TBD'}">
+
+                                    JUN
+
+                                </span>
+
+                                <strong class="events-card__day"
+                                        th:text="${event.startDate != null ? #temporals.format(event.startDate, 'd') : '?'}">
+
+                                    21
+
+                                </strong>
+
+                            </div>
+
+                            <!-- EVENT INFORMATION -->
+                            <div class="events-card__info">
+
+                                <h2 class="events-card__title"
+                                    th:text="${event.title}">
+
+                                    Sunday trail &amp; coffee
+
+                                </h2>
+
+                                <!-- Start date and time -->
+                                <p class="events-card__time"
+                                   th:text="${event.startDate != null ? #temporals.format(event.startDate, 'EEE, MMM d · h:mm a') : 'Date not finalized'}">
+
+                                    Sun, Jun 21 · 9:00 AM
+
+                                </p>
+
+                                <!-- Associated group -->
+                                <p class="events-card__group"
+                                   th:text="${event.groupId != null ? (groupNames[event.groupId] ?: 'Unknown group') : 'No group'}">
+
+                                    Walking Bugs
+
+                                </p>
+
+                            </div>
+
+                            <!-- EVENT STATUS -->
+<th:block th:if="${event.status.name() == 'CANCELLED'}">
+
+    <span class="events-card__status events-card__status--cancelled">
+        Cancelled
+    </span>
+
+</th:block>
+
+<th:block th:unless="${event.status.name() == 'CANCELLED'}">
+
+    <span class="events-card__status events-card__status--scheduled"
+          th:if="${event.startDate != null}">
+        Scheduled
+    </span>
+
+    <span class="events-card__status events-card__status--pending"
+          th:if="${event.startDate == null}">
+        Date pending
+    </span>
+
+</th:block>
+                            
+                            <a class="btn"
+                            th:href="@{/events/{eventId}/participants(eventId=${event.id})}">
+                                Manage Participants
+                            </a>
+
+                        </article>
+
+                    </li>
+
+                </ul>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</div>
+
+</body>
+</html>

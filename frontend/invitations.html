@@ -1,0 +1,327 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Invitations – PlanTogether</title>
+  <link rel="stylesheet" href="generated-styles/style.css" />
+</head>
+
+<body>
+  <div class="app">
+
+    <!-- Sidebar: existing PlanTogether navigation -->
+    <aside class="sidebar stack">
+      <a class="row gap-3" href="index.html">
+        <span class="tile tone-solid" aria-hidden="true">P</span>
+        <span class="text-bold">PlanTogether</span>
+      </a>
+
+      <nav class="stack gap-2" aria-label="Workspace">
+        <h2 class="text-label nav-title">Your workspace</h2>
+        <ul>
+          <li>
+            <a class="row gap-3 item" href="index.html">
+              <span class="tile size-sm tone-plain text-muted"
+                    aria-hidden="true">⌂</span>
+              Home
+            </a>
+          </li>
+          <li>
+            <a class="row gap-3 item is-active"
+               href="invitations.html" aria-current="page">
+              <span class="tile size-sm tone-plain text-muted"
+                    aria-hidden="true">✉</span>
+              My Invitations
+              <span class="badge ml-auto">3</span>
+            </a>
+          </li>
+          <li>
+            <a class="row gap-3 item" href="events.html">
+              <span class="tile size-sm tone-plain text-muted"
+                    aria-hidden="true">▦</span>
+              My Events
+            </a>
+          </li>
+          <li>
+            <a class="row gap-3 item" href="tasks.html">
+              <span class="tile size-sm tone-plain text-muted"
+                    aria-hidden="true">✓</span>
+              My Tasks
+              <span class="badge ml-auto">3</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <nav class="stack gap-2" aria-label="Groups">
+        <div class="row row-between nav-title">
+          <h2 class="text-label">Your groups</h2>
+        </div>
+        <ul>
+          <li>
+            <a class="row gap-3 item" href="group.html">
+              <span class="tile size-sm text-xs text-bold text-muted"
+                    aria-hidden="true">W</span>
+              Walking Bugs
+              <span class="dot ml-auto"></span>
+            </a>
+          </li>
+          <li>
+            <a class="row gap-3 item" href="#">
+              <span class="tile size-sm text-xs text-bold text-muted"
+                    aria-hidden="true">C</span>
+              Chaos Troup
+            </a>
+          </li>
+          <li>
+            <a class="row gap-3 item" href="#">
+              <span class="tile size-sm text-xs text-bold text-muted"
+                    aria-hidden="true">B</span>
+              ByteSquad
+            </a>
+          </li>
+          <li>
+            <a class="row gap-3 item" href="#">
+              <span class="tile size-sm text-xs text-bold text-muted"
+                    aria-hidden="true">G</span>
+              GTA VI Delayers
+            </a>
+          </li>
+        </ul>
+
+        <a class="item text-sm" href="#">+ Create group</a>
+      </nav>
+
+      <div class="row gap-3 border-top mt-auto sidebar-user">
+        <span class="tile avatar" aria-hidden="true">U</span>
+        <span class="stack gap-0">
+          <strong>User Name</strong>
+          <span class="text-meta">Personal account</span>
+        </span>
+      </div>
+    </aside>
+
+    <div class="main-col">
+
+      <!-- Topbar -->
+      <header class="topbar row row-between">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <ol class="row row-wrap gap-2">
+            <li>
+              <a class="link" href="index.html">Workspace</a>
+            </li>
+            <li>
+              <span class="text-bold">My Invitations</span>
+            </li>
+          </ol>
+        </nav>
+
+        <div class="row text-meta">
+          <time datetime="2026-06-18">
+            Thursday, June 18, 2026
+          </time>
+          <button class="btn btn-icon size-md text-muted"
+                  type="button"
+                  aria-label="Notifications">
+            <svg class="icon" viewBox="0 0 24 24"
+                 aria-hidden="true">
+              <path d="M18 9a6 6 0 0 0-12 0v4l-2 3h16l-2-3z"/>
+              <path d="M10 19a2 2 0 0 0 4 0"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="stack gap-3">
+        <header class="row row-between row-bottom row-collapse">
+          <div class="stack gap-1">
+            <p class="text-meta">Chance for new adventures</p>
+            <h1 class="text-2xl">My invitations</h1>
+          </div>
+        </header>
+
+        <!-- Existing group invitations: unchanged behavior -->
+        <section aria-label="Open group invitations">
+          <ul class="grid">
+
+            <li>
+              <article class="card card-link">
+                <div class="row">
+                  <span class="tile size-lg text-lg text-muted"
+                        aria-hidden="true">F</span>
+                  <div class="stack gap-0 grow">
+                    <h2>Flying Monkeys</h2>
+                    <p class="text-meta">Group</p>
+                  </div>
+                  <a class="btn btn-icon" href="group.html"
+                     aria-label="Accept invitation to Flying Monkeys">
+                    ✓
+                  </a>
+                  <button class="btn btn-icon" type="button"
+                          aria-label="Decline invitation to Flying Monkeys">
+                    ✕
+                  </button>
+                </div>
+              </article>
+            </li>
+
+            <li>
+              <article class="card card-link">
+                <div class="row">
+                  <span class="tile size-lg text-lg text-muted"
+                        aria-hidden="true">Y</span>
+                  <div class="stack gap-0 grow">
+                    <h2>Yoshi was here</h2>
+                    <p class="text-meta">Group</p>
+                  </div>
+                  <a class="btn btn-icon" href="group.html"
+                     aria-label="Accept invitation to Yoshi was here">
+                    ✓
+                  </a>
+                  <button class="btn btn-icon" type="button"
+                          aria-label="Decline invitation to Yoshi was here">
+                    ✕
+                  </button>
+                </div>
+              </article>
+            </li>
+
+            <li>
+              <article class="card card-link">
+                <div class="row">
+                  <span class="tile size-lg text-lg text-muted"
+                        aria-hidden="true">R</span>
+                  <div class="stack gap-0 grow">
+                    <h2>RGB makes life brighter</h2>
+                    <p class="text-meta">Group</p>
+                  </div>
+                  <a class="btn btn-icon" href="group.html"
+                     aria-label="Accept invitation to RGB makes life brighter">
+                    ✓
+                  </a>
+                  <button class="btn btn-icon" type="button"
+                          aria-label="Decline invitation to RGB makes life brighter">
+                    ✕
+                  </button>
+                </div>
+              </article>
+            </li>
+
+          </ul>
+        </section>
+
+        <!-- LAB 02: BEM Event Invitation component -->
+        <section class="event-invitations"
+                 aria-labelledby="event-invitations-title">
+
+          <h2 id="event-invitations-title"
+              class="event-invitations__heading">
+            Event Invitations
+          </h2>
+
+          <ul class="event-invitations__list">
+            <li>
+              <article class="card event-invitation"
+                       aria-labelledby="coffee-event-title">
+
+                <span class="tile size-lg event-invitation__icon"
+                      aria-hidden="true">
+                  E
+                </span>
+
+                <div class="event-invitation__content">
+                  <h3 id="coffee-event-title"
+                      class="event-invitation__title">
+                    Sunday Trail &amp; Coffee
+                  </h3>
+
+                  <p class="event-invitation__details">
+                    Walking Bugs · June 21, 9:00 AM
+                  </p>
+
+                  <p class="event-invitation__details">
+                    Riverside Park
+                  </p>
+
+                  <p class="event-invitation__details">
+                    Status:
+                    <strong
+                      id="event-invitation-status"
+                      class="event-invitation__status event-invitation__status--pending"
+                      role="status"
+                    >
+                      PENDING
+                    </strong>
+                  </p>
+                </div>
+
+                <div class="event-invitation__actions"
+                     id="event-invitation-actions">
+
+                  <button class="btn btn-icon"
+                          type="button"
+                          id="accept-event-invitation"
+                          aria-label="Accept event invitation"
+                          title="Accept invitation">
+                    ✓
+                  </button>
+
+                  <button class="btn btn-icon"
+                          type="button"
+                          id="decline-event-invitation"
+                          aria-label="Decline event invitation"
+                          title="Decline invitation">
+                    ✕
+                  </button>
+                </div>
+
+              </article>
+            </li>
+          </ul>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Lab 1 prototype interaction, retained for Lab 2 -->
+  <script>
+    const statusElement = document.getElementById(
+      "event-invitation-status"
+    );
+    const actionsElement = document.getElementById(
+      "event-invitation-actions"
+    );
+
+    function updateInvitationStatus(newStatus) {
+      statusElement.textContent = newStatus;
+
+      statusElement.classList.remove(
+        "event-invitation__status--pending",
+        "event-invitation__status--confirmed",
+        "event-invitation__status--declined"
+      );
+
+      statusElement.classList.add(
+        "event-invitation__status--" + newStatus.toLowerCase()
+      );
+
+      actionsElement.hidden = true;
+    }
+
+    document.getElementById("accept-event-invitation")
+      .addEventListener("click", function () {
+        updateInvitationStatus("CONFIRMED");
+      });
+
+    document.getElementById("decline-event-invitation")
+      .addEventListener("click", function () {
+        updateInvitationStatus("DECLINED");
+      });
+  </script>
+
+</body>
+</html>

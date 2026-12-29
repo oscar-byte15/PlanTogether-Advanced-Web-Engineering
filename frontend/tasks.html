@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My Tasks – PlanTogether</title>
+  <link rel="stylesheet" href="generated-styles/style.css" />
+</head>
+
+<body>
+  <div class="app">
+    <aside class="sidebar stack">
+      <a class="row gap-3" href="index.html">
+        <span class="tile tone-solid" aria-hidden="true">P</span>
+        <span class="text-bold">PlanTogether</span>
+      </a>
+
+      <nav class="stack gap-2" aria-label="Workspace">
+        <h2 class="text-label nav-title">Your workspace</h2>
+
+        <ul>
+          <li>
+            <a class="row gap-3 item" href="index.html">
+              <span class="tile size-sm tone-plain text-muted" aria-hidden="true">⌂</span>
+              Home
+            </a>
+          </li>
+
+          <li>
+            <a class="row gap-3 item" href="invitations.html">
+              <span class="tile size-sm tone-plain text-muted" aria-hidden="true">✉</span>
+              My Invitations
+              <span class="badge ml-auto">3</span>
+            </a>
+          </li>
+
+          <li>
+            <a class="row gap-3 item" href="events.html">
+              <span class="tile size-sm tone-plain text-muted" aria-hidden="true">▦</span>
+              My Events
+            </a>
+          </li>
+
+          <li>
+            <a class="row gap-3 item is-active" href="tasks.html">
+              <span class="tile size-sm tone-plain text-muted" aria-hidden="true">✓</span>
+              My Tasks
+              <span class="badge ml-auto">3</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <nav class="stack gap-2" aria-label="Groups">
+        <div class="row row-between nav-title">
+          <h2 class="text-label">Your groups</h2>
+        </div>
+
+        <ul>
+          <li>
+            <a class="row gap-3 item" href="group.html">
+              <span class="tile size-sm text-xs text-bold text-muted" aria-hidden="true">W</span>
+              Walking Bugs
+              <span class="dot ml-auto"></span>
+            </a>
+          </li>
+
+          <li>
+            <a class="row gap-3 item" href="#">
+              <span class="tile size-sm text-xs text-bold text-muted" aria-hidden="true">C</span>
+              Chaos Troup
+            </a>
+          </li>
+
+          <li>
+            <a class="row gap-3 item" href="#">
+              <span class="tile size-sm text-xs text-bold text-muted" aria-hidden="true">B</span>
+              ByteSquad
+            </a>
+          </li>
+
+          <li>
+            <a class="row gap-3 item" href="#">
+              <span class="tile size-sm text-xs text-bold text-muted" aria-hidden="true">G</span>
+              GTA VI Delayers
+            </a>
+          </li>
+        </ul>
+
+        <a class="item text-sm" href="#">+ Create group</a>
+      </nav>
+
+      <div class="row gap-3 border-top mt-auto sidebar-user">
+        <span class="tile avatar" aria-hidden="true">U</span>
+
+        <span class="stack gap-0">
+          <strong>User Name</strong>
+          <span class="text-meta">Personal account</span>
+        </span>
+      </div>
+    </aside>
+
+    <div class="main-col">
+      <header class="topbar row row-between">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <ol class="row row-wrap gap-2">
+            <li><a class="link" href="index.html">Workspace</a></li>
+            <li><span class="text-bold">My Tasks</span></li>
+          </ol>
+        </nav>
+
+        <div class="row text-meta">
+          <time datetime="2026-06-18">Thursday, June 18, 2026</time>
+
+          <button
+            class="btn btn-icon size-md text-muted"
+            type="button"
+            aria-label="Notifications"
+          >
+            <svg
+              class="icon"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path d="M18 9a6 6 0 0 0-12 0v4l-2 3h16l-2-3z" />
+              <path d="M10 19a2 2 0 0 0 4 0" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="stack">
+        <header class="row row-between row-bottom row-collapse">
+          <div class="stack gap-1">
+            <p class="text-meta">Some things to do</p>
+            <h1 class="text-2xl">My tasks</h1>
+          </div>
+        </header>
+
+        <section class="card content-narrow" aria-label="Task list">
+          <ul class="divided">
+            <li>
+              <label class="task row row-top gap-3">
+                <input class="checkbox" type="checkbox" />
+
+                <span class="stack gap-0 grow">
+                  <span class="task-title text-medium">Find a good coffee spot</span>
+                  <span class="text-meta">Sunday trail &amp; coffee</span>
+                </span>
+
+                <span class="badge">Due tomorrow</span>
+              </label>
+            </li>
+
+            <li>
+              <label class="task row row-top gap-3">
+                <input class="checkbox" type="checkbox" />
+
+                <span class="stack gap-0 grow">
+                  <span class="task-title text-medium">Bring a picnic blanket</span>
+                  <span class="text-meta">Sunday trail &amp; coffee</span>
+                </span>
+              </label>
+            </li>
+
+            <li>
+              <label class="task row row-top gap-3">
+                <input class="checkbox" type="checkbox" />
+
+                <span class="stack gap-0 grow">
+                  <span class="task-title text-medium">Pick up snacks &amp; drinks</span>
+                  <span class="text-meta">The very serious game night</span>
+                </span>
+              </label>
+            </li>
+
+            <li>
+              <label class="task row row-top gap-3">
+                <input
+                  class="checkbox"
+                  type="checkbox"
+                  checked
+                />
+
+                <span class="stack gap-0 grow">
+                  <span class="task-title text-medium">Share the trail route</span>
+                  <span class="text-meta">Sunday trail &amp; coffee</span>
+                </span>
+              </label>
+            </li>
+          </ul>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+
+</html>

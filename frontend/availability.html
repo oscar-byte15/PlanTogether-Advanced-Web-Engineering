@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Availability Poll – PlanTogether</title>
+  <link rel="stylesheet" href="generated-styles/style.css" />
+</head>
+
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <a class="sidebar__header" href="index.html">
+        <span class="sidebar__icon" aria-hidden="true">P</span>
+        <span class="sidebar__title">PlanTogether</span>
+      </a>
+
+      <nav class="nav" aria-label="Workspace">
+        <h2 class="nav__title">Your workspace</h2>
+
+        <ul class="nav__list">
+          <li class="nav__item">
+            <a class="nav__link" href="index.html">
+              <span class="nav__icon" aria-hidden="true">⌂</span>
+              Home
+            </a>
+          </li>
+
+          <li class="nav__item">
+            <a class="nav__link" href="invitations.html">
+              <span class="nav__icon" aria-hidden="true">✉</span>
+              My Invitations
+              <span class="nav__badge">3</span>
+            </a>
+          </li>
+
+          <li class="nav__item">
+            <a class="nav__link" href="events.html">
+              <span class="nav__icon" aria-hidden="true">▦</span>
+              My Events
+            </a>
+          </li>
+
+          <li class="nav__item">
+            <a class="nav__link" href="tasks.html">
+              <span class="nav__icon" aria-hidden="true">✓</span>
+              My Tasks
+              <span class="nav__badge">3</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <nav class="nav" aria-label="Groups">
+        <h2 class="nav__title">Your groups</h2>
+
+        <ul class="nav__list">
+          <li class="nav__item">
+            <a class="nav__link" href="group.html">
+              <span class="nav__group-icon" aria-hidden="true">W</span>
+              Walking Bugs
+              <span class="dot ml-auto"></span>
+            </a>
+          </li>
+
+          <li class="nav__item">
+            <a class="nav__link" href="#">
+              <span class="nav__group-icon" aria-hidden="true">C</span>
+              Chaos Troup
+            </a>
+          </li>
+
+          <li class="nav__item">
+            <a class="nav__link" href="#">
+              <span class="nav__group-icon" aria-hidden="true">B</span>
+              ByteSquad
+            </a>
+          </li>
+
+          <li class="nav__item">
+            <a class="nav__link" href="#">
+              <span class="nav__group-icon" aria-hidden="true">G</span>
+              GTA VI Delayers
+            </a>
+          </li>
+        </ul>
+
+        <a class="nav__action" href="#">+ Create group</a>
+      </nav>
+
+      <div class="user-info">
+        <span class="user-info__avatar" aria-hidden="true">U</span>
+
+        <span class="user-info__content">
+          <strong class="user-info__name">User Name</strong>
+          <span class="user-info__subtext">Personal account</span>
+        </span>
+      </div>
+    </aside>
+
+    <div class="main-col">
+      <header class="topbar">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <ol class="breadcrumb__list">
+            <li class="breadcrumb__item"><a class="breadcrumb__link" href="index.html">Workspace</a></li>
+            <li class="breadcrumb__item"><a class="breadcrumb__link" href="group.html">Walking Bugs</a></li>
+            <li class="breadcrumb__item"><a class="breadcrumb__link breadcrumb__link--active" id="breadcrumb-poll-title" href="#" aria-current="location">Availability Poll</a></li>
+          </ol>
+        </nav>
+
+        <div class="topbar__actions">
+          <time class="topbar__date" datetime="2027-01-13">Wednesday, January 13, 2027</time>
+
+          <button
+            class="btn btn-icon size-md text-muted"
+            type="button"
+            aria-label="Notifications"
+          >
+            <svg
+              class="icon"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path d="M18 9a6 6 0 0 0-12 0v4l-2 3h16l-2-3z" />
+              <path d="M10 19a2 2 0 0 0 4 0" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="page">
+        
+        <header class="page__header">
+          <a class="page-header__back" href="group.html">← Back to Walking Bugs</a>
+          <p class="page-header__subtext">Walking Bugs</p>
+          <h1 class="page-header__title" id="poll-page-title">Availability Poll</h1>
+        </header>
+
+        <article class="card" aria-labelledby="poll-card-title">
+          <div class="card__header">
+            <h2 class="card__title" id="poll-card-title" aria-live="polite">Loading availability poll...</h2>
+            <p class="card__subtitle" id="poll-card-subtitle" hidden>
+              Mark your availability below. The overlap table shows when the
+              group is available together.
+            </p>
+          </div>
+
+          <div class="card__body" id="poll-body" hidden>
+            <article class="card card--highlighted" id="best-fit-card" aria-labelledby="best-fit-title" hidden>
+              <div class="card__header">
+                <h2 class="card__title" id="best-fit-title"></h2>
+                <p class="card__subtitle" id="second-best-text" hidden></p>
+              </div>
+            </article>
+
+            <section class="availability-section" aria-labelledby="my-availability-title">
+              <h3 id="my-availability-title">Your availability</h3>
+
+              <form id="availability-form">
+                <div class="table__wrapper">
+                  <table class="table__table">
+                    <thead class="table__head" id="my-availability-head"></thead>
+                    <tbody class="table__body" id="my-availability-body"></tbody>
+                  </table>
+                </div>
+
+                <button class="btn btn--primary self-start" id="save-availability-btn" type="button" disabled>
+                  Save availability
+                </button>
+              </form>
+            </section>
+
+            <section class="availability-section" aria-labelledby="group-availability-title">
+              <h3 id="group-availability-title">Group availability overlap</h3>
+
+              <div class="table__wrapper">
+                <table class="table__table">
+                  <thead class="table__head" id="overlap-head"></thead>
+                  <tbody class="table__body" id="overlap-body"></tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+        </article>
+      </main>
+    </div>
+  </div>
+  <script type="module" src="js/availability/availability.js"></script>
+</body>
+
+</html>

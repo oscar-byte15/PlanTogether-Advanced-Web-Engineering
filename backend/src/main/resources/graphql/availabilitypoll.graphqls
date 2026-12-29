@@ -1,0 +1,87 @@
+extend type Query {
+  getPoll(eventId: ID!): AvailabilityPoll!
+  getGroupMarks(pollId: ID!): [OverlapSlot!]!
+  getUserMarks(pollId: ID!, userId: ID!): [PollDate!]!
+  getSuggestions(pollId: ID!, max: Int! = 3): [DateSuggestion!]!
+}
+
+extend type Mutation {
+  createPoll(eventId: ID!, input: CreatePollInput!): AvailabilityPoll!
+  updatePoll(pollId: ID!, input: UpdatePollInput!): AvailabilityPoll!
+  deletePoll(pollId: ID!): Boolean!
+  updateUserMarks(pollId: ID!, userId: ID!, markedDays: [PollDateMarksInput!]!): [PollDate!]!
+}
+
+type AvailabilityPoll {
+  id: ID!
+  startTime: Time!
+  endTime: Time!
+  timeZoneId: String!
+  eventId: ID!
+  event: Event!
+  pollDates: [PollDate!]!
+  groupMarks: [OverlapSlot!]!
+  suggestions(max: Int! = 3): [DateSuggestion!]!
+}
+
+type PollDate {
+  id: ID!
+  pollId: ID!
+  poll: AvailabilityPoll!
+  day: Date!
+  availabilityMarks: [AvailabilityMark!]!
+}
+
+type AvailabilityMark {
+  id: ID!
+  startTime: Time!
+  endTime: Time!
+  updatedAt: DateTime
+  pollDateId: ID!
+  pollDate: PollDate!
+  user: User!
+}
+
+type DateSuggestion {
+  start: DateTime!
+  end: DateTime!
+  timeZoneId: String!
+  userIds: [ID!]!
+  users: [User!]!
+  availableCount: Int!
+}
+
+type OverlapSlot {
+  start: DateTime!
+  end: DateTime!
+  userIds: [ID!]!
+  users: [User!]!
+  availableCount: Int!
+}
+
+input PollDateDayInput {
+  day: Date!
+}
+
+input CreatePollInput {
+  startTime: Time!
+  endTime: Time!
+  timeZoneId: String!
+  pollDates: [PollDateDayInput!]!
+}
+
+input UpdatePollInput {
+  startTime: Time!
+  endTime: Time!
+  pollDates: [PollDateDayInput!]!
+}
+
+input AvailabilityMarkInput {
+  startTime: Time!
+  endTime: Time!
+}
+
+input PollDateMarksInput {
+  id: ID!
+  availabilityMarks: [AvailabilityMarkInput!]! = []
+}

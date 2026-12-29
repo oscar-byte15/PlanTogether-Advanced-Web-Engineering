@@ -1,0 +1,32 @@
+// ==========================================================================
+// Generic utilities
+// Small single-purpose helpers that do not belong to one component.
+// ==========================================================================
+
+@use 'styles' as base;
+
+// Margins
+.ml-auto { margin-left: auto; }
+.mt-auto { margin-top: auto; }
+
+// Borders
+.border-top    { border-top: 1px solid base.$line; }
+.border-bottom { border-bottom: 1px solid base.$line; }
+
+// Square size for .tile and .btn-icon
+.size-sm { --size: #{base.$tile-sm}; }
+.size-md { --size: #{base.$tile-md}; }
+.size-lg { --size: #{base.$tile-lg}; }
+.size-xl { --size: #{base.$tile-xl}; }
+
+// Hover transition for the legacy selectors of pages that are not yet migrated.
+// BEM components include the hover-transition mixin themselves.
+// can be removed when all components uses scss
+.item,
+.tabs label {
+  @include base.hover-transition;
+}
+
+.status--error {
+  color: base.$error;
+}

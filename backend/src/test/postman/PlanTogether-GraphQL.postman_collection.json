@@ -1,0 +1,2241 @@
+{
+  "info": {
+    "name": "PlanTogether - Events and Groups - Lab 6 GraphQL",
+    "description": "Run once in order on the local demo backend. Each iteration creates one group and two events. One event is cancelled. Run-local variables only.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "01 Create empty study group",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8080/graphql",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"mutation($i:GroupInput!){createGroup(input:$i){id name createdAt events{id}}}\",\n  \"variables\": {\n    \"i\": {\n      \"name\": \"Study {{lab6Run}}\"\n    }\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const put=(key,value)=>pm.variables.set('lab6'+key,value);",
+              "put('Run',pm.variables.replaceIn('{{$guid}}').slice(0,8));",
+              "for(const [key,h] of [['Start',10],['End',12]]) {",
+              " const date=new Date(Date.now()+30*86400000);",
+              " date.setUTCHours(h,0,0,0);",
+              " put(key,date.toISOString().slice(0,19));",
+              "}",
+              "for(const key of ['Group','Event','Other','Stamp']) put(key,'');"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"01 Create empty study group\",function(){",
+              "const body=pm.response.json(),d=body.data;",
+              "const eq=(a,b)=>pm.expect(a).to.eql(b);",
+              "const get=k=>pm.variables.get('lab6'+k);",
+              "const save=(k,v)=>{pm.expect(v).to.be.a('string').and.not.empty;pm.variables.set('lab6'+k,v)};",
+              "const has=(list,key)=>list.some(x=>x.id===get(key));",
+              "pm.expect(pm.response.code).to.be.oneOf([200]);",
+              "eq(body.errors||[],[]);pm.expect(d).to.be.an(\"object\");",
+              "const x=d.createGroup;eq(x.name,'Study '+get('Run'));eq(x.events,[]);save('Stamp',x.createdAt);save('Group',x.id)",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 Find group in list",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8080/graphql",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"{getGroups{id}}\",\n  \"variables\": {}\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"02 Find group in list\",function(){",
+              "const body=pm.response.json(),d=body.data;",
+              "const eq=(a,b)=>pm.expect(a).to.eql(b);",
+              "const get=k=>pm.variables.get('lab6'+k);",
+              "const save=(k,v)=>{pm.expect(v).to.be.a('string').and.not.empty;pm.variables.set('lab6'+k,v)};",
+              "const has=(list,key)=>list.some(x=>x.id===get(key));",
+              "pm.expect(pm.response.code).to.be.oneOf([200]);",
+              "eq(body.errors||[],[]);pm.expect(d).to.be.an(\"object\");",
+              "eq(has(d.getGroups,'Group'),true)",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 Select only the name",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8080/graphql",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"query($g:ID!){getGroup(groupId:$g){name}}\",\n  \"variables\": {\n    \"g\": \"{{lab6Group}}\"\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "for (const k of [\"lab6Group\"]) {",
+              " if (!pm.variables.get(k)) { pm.execution.skipRequest(); break; }",
+              "}"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"03 Select only the name\",function(){",
+              "const body=pm.response.json(),d=body.data;",
+              "const eq=(a,b)=>pm.expect(a).to.eql(b);",
+              "const get=k=>pm.variables.get('lab6'+k);",
+              "const save=(k,v)=>{pm.expect(v).to.be.a('string').and.not.empty;pm.variables.set('lab6'+k,v)};",
+              "const has=(list,key)=>list.some(x=>x.id===get(key));",
+              "pm.expect(pm.response.code).to.be.oneOf([200]);",
+              "eq(body.errors||[],[]);pm.expect(d).to.be.an(\"object\");",
+              "eq(d.getGroup,{name:'Study '+get('Run')})",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 Create scheduled event",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8080/graphql",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"mutation($g:ID!,$i:EventInput!){createEvent(groupId:$g,input:$i){id title groupId status startDate endDate group{id}}}\",\n  \"variables\": {\n    \"g\": \"{{lab6Group}}\",\n    \"i\": {\n      \"title\": \"Alpha\",\n      \"startDate\": \"{{lab6Start}}\",\n      \"endDate\": \"{{lab6End}}\"\n    }\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "for (const k of [\"lab6Group\",\"lab6Start\",\"lab6End\"]) {",
+              " if (!pm.variables.get(k)) { pm.execution.skipRequest(); break; }",
+              "}"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"04 Create scheduled event\",function(){",
+              "const body=pm.response.json(),d=body.data;",
+              "const eq=(a,b)=>pm.expect(a).to.eql(b);",
+              "const get=k=>pm.variables.get('lab6'+k);",
+              "const save=(k,v)=>{pm.expect(v).to.be.a('string').and.not.empty;pm.variables.set('lab6'+k,v)};",
+              "const has=(list,key)=>list.some(x=>x.id===get(key));",
+              "pm.expect(pm.response.code).to.be.oneOf([200]);",
+              "eq(body.errors||[],[]);pm.expect(d).to.be.an(\"object\");",
+              "const x=d.createEvent;eq(x.group.id,get('Group'));eq(x.groupId,get('Group'));eq(x.status,'ACTIVE');eq(x.title,'Alpha');save('Event',x.id)",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 Create unscheduled event",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8080/graphql",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"mutation($g:ID!,$i:EventInput!){createEvent(groupId:$g,input:$i){id title groupId status startDate endDate group{id}}}\",\n  \"variables\": {\n    \"g\": \"{{lab6Group}}\",\n    \"i\": {\n      \"title\": \"Zulu\"\n    }\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "for (const k of [\"lab6Group\"]) {",
+              " if (!pm.variables.get(k)) { pm.execution.skipRequest(); break; }",
+              "}"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"05 Create unscheduled event\",function(){",
+              "const body=pm.response.json(),d=body.data;",
+              "const eq=(a,b)=>pm.expect(a).to.eql(b);",
+              "const get=k=>pm.variables.get('lab6'+k);",
+              "const save=(k,v)=>{pm.expect(v).to.be.a('string').and.not.empty;pm.variables.set('lab6'+k,v)};",
+              "const has=(list,key)=>list.some(x=>x.id===get(key));",
+              "pm.expect(pm.response.code).to.be.oneOf([200]);",
+              "eq(body.errors||[],[]);pm.expect(d).to.be.an(\"object\");",
+              "const x=d.createEvent;eq(x.startDate,null);eq(x.endDate,null);eq(x.groupId,get('Group'));save('Other',x.id)",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "06 Rename group and preserve events",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8080/graphql",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"mutation($g:ID!,$i:GroupInput!){updateGroup(groupId:$g,input:$i){id name description createdAt events{id groupId}}}\",\n  \"variables\": {\n    \"g\": \"{{lab6Group}}\",\n    \"i\": {\n      \"name\": \"Updated {{lab6Run}}\",\n      \"description\": \"Lab 6\"\n    }\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "for (const k of [\"lab6Group\",\"lab6Run\"]) {",
+              " if (!pm.variables.get(k)) { pm.execution.skipRequest(); break; }",
+              "}"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"06 Rename group and preserve events\",function(){",
+              "const body=pm.response.json(),d=body.data;",
+              "const eq=(a,b)=>pm.expect(a).to.eql(b);",
+              "const get=k=>pm.variables.get('lab6'+k);",
+              "const save=(k,v)=>{pm.expect(v).to.be.a('string').and.not.empty;pm.variables.set('lab6'+k,v)};",
+              "const has=(list,key)=>list.some(x=>x.id===get(key));",
+              "pm.expect(pm.response.code).to.be.oneOf([200]);",
+              "eq(body.errors||[],[]);pm.expect(d).to.be.an(\"object\");",
+              "const x=d.updateGroup;eq(x.id,get('Group'));eq(x.name,'Updated '+get('Run'));eq(x.createdAt,get('Stamp'));eq(x.description,'Lab 6');eq(x.events.map(y=>y.id),[get('Event'),get('Other')]);x.events.forEach(y=>eq(y.groupId,x.id))",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "07 Read updated group through event",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8080/graphql",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"query($e:ID!){getEvent(eventId:$e){id group{id name}}}\",\n  \"variables\": {\n    \"e\": \"{{lab6Event}}\"\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "for (const k of [\"lab6Event\"]) {",
+              " if (!pm.variables.get(k)) { pm.execution.skipRequest(); break; }",
+              "}"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"07 Read updated group through event\",function(){",
+              "const body=pm.response.json(),d=body.data;",
+              "const eq=(a,b)=>pm.expect(a).to.eql(b);",
+              "const get=k=>pm.variables.get('lab6'+k);",
+              "const save=(k,v)=>{pm.expect(v).to.be.a('string').and.not.empty;pm.variables.set('lab6'+k,v)};",
+              "const has=(list,key)=>list.some(x=>x.id===get(key));",
+              "pm.expect(pm.response.code).to.be.oneOf([200]);",
+              "eq(body.errors||[],[]);pm.expect(d).to.be.an(\"object\");",
+              "eq(d.getEvent.group,{id:get('Group'),name:'Updated '+get('Run')})",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "08 Clear description by omission",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8080/graphql",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"mutation($g:ID!,$i:GroupInput!){updateGroup(groupId:$g,input:$i){id name description createdAt events{id groupId}}}\",\n  \"variables\": {\n    \"g\": \"{{lab6Group}}\",\n    \"i\": {\n      \"name\": \"Updated {{lab6Run}}\"\n    }\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "for (const k of [\"lab6Group\",\"lab6Run\"]) {",
+              " if (!pm.variables.get(k)) { pm.execution.skipRequest(); break; }",
+              "}"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"08 Clear description by omission\",function(){",
+              "const body=pm.response.json(),d=body.data;",
+              "const eq=(a,b)=>pm.expect(a).to.eql(b);",
+              "const get=k=>pm.variables.get('lab6'+k);",
+              "const save=(k,v)=>{pm.expect(v).to.be.a('string').and.not.empty;pm.variables.set('lab6'+k,v)};",
+              "const has=(list,key)=>list.some(x=>x.id===get(key));",
+              "pm.expect(pm.response.code).to.be.oneOf([200]);",
+              "eq(body.errors||[],[]);pm.expect(d).to.be.an(\"object\");",
+              "eq(d.updateGroup.description,null);eq(d.updateGroup.createdAt,get('Stamp'))",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "09 Update event",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8080/graphql",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"mutation($e:ID!,$i:EventInput!){updateEvent(eventId:$e,input:$i){id title groupId status location startDate endDate}}\",\n  \"variables\": {\n    \"e\": \"{{lab6Event}}\",\n    \"i\": {\n      \"title\": \"Beta\",\n      \"startDate\": \"{{lab6Start}}\",\n      \"endDate\": \"{{lab6End}}\",\n      \"location\": \"Room 201\"\n    }\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "for (const k of [\"lab6Event\",\"lab6Start\",\"lab6End\"]) {",
+              " if (!pm.variables.get(k)) { pm.execution.skipRequest(); break; }",
+              "}"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"09 Update event\",function(){",
+              "const body=pm.response.json(),d=body.data;",
+              "const eq=(a,b)=>pm.expect(a).to.eql(b);",
+              "const get=k=>pm.variables.get('lab6'+k);",
+              "const save=(k,v)=>{pm.expect(v).to.be.a('string').and.not.empty;pm.variables.set('lab6'+k,v)};",
+              "const has=(list,key)=>list.some(x=>x.id===get(key));",
+              "pm.expect(pm.response.code).to.be.oneOf([200]);",
+              "eq(body.errors||[],[]);pm.expect(d).to.be.an(\"object\");",
+              "const x=d.updateEvent;eq(x.id,get('Event'));eq(x.title,'Beta');eq(x.location,'Room 201');eq(x.status,'ACTIVE');eq(x.groupId,get('Group'));eq(x.startDate.slice(0,16),get('Start').slice(0,16))",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "10 Repeat identical update",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8080/graphql",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"mutation($e:ID!,$i:EventInput!){updateEvent(eventId:$e,input:$i){id title groupId status location startDate endDate}}\",\n  \"variables\": {\n    \"e\": \"{{lab6Event}}\",\n    \"i\": {\n      \"title\": \"Beta\",\n      \"startDate\": \"{{lab6Start}}\",\n      \"endDate\": \"{{lab6End}}\",\n      \"location\": \"Room 201\"\n    }\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "for (const k of [\"lab6Event\",\"lab6Start\",\"lab6End\"]) {",
+              " if (!pm.variables.get(k)) { pm.execution.skipRequest(); break; }",
+              "}"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"10 Repeat identical update\",function(){",
+              "const body=pm.response.json(),d=body.data;",
+              "const eq=(a,b)=>pm.expect(a).to.eql(b);",
+              "const get=k=>pm.variables.get('lab6'+k);",
+              "const save=(k,v)=>{pm.expect(v).to.be.a('string').and.not.empty;pm.variables.set('lab6'+k,v)};",
+              "const has=(list,key)=>list.some(x=>x.id===get(key));",
+              "pm.expect(pm.response.code).to.be.oneOf([200]);",
+              "eq(body.errors||[],[]);pm.expect(d).to.be.an(\"object\");",
+              "const x=d.updateEvent;eq(x.id,get('Event'));eq(x.title,'Beta');eq(x.location,'Room 201');eq(x.status,'ACTIVE');eq(x.groupId,get('Group'));eq(x.startDate.slice(0,16),get('Start').slice(0,16))",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "11 Compare all and upcoming events",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8080/graphql",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"{all:getEvents{id} soon:getEvents(upcoming:true){id}}\",\n  \"variables\": {}\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"11 Compare all and upcoming events\",function(){",
+              "const body=pm.response.json(),d=body.data;",
+              "const eq=(a,b)=>pm.expect(a).to.eql(b);",
+              "const get=k=>pm.variables.get('lab6'+k);",
+              "const save=(k,v)=>{pm.expect(v).to.be.a('string').and.not.empty;pm.variables.set('lab6'+k,v)};",
+              "const has=(list,key)=>list.some(x=>x.id===get(key));",
+              "pm.expect(pm.response.code).to.be.oneOf([200]);",
+              "eq(body.errors||[],[]);pm.expect(d).to.be.an(\"object\");",
+              "eq(has(d.all,'Event'),true);eq(has(d.all,'Other'),true);eq(has(d.soon,'Event'),true);eq(has(d.soon,'Other'),false)",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "12 Page through nested events",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8080/graphql",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"query($g:ID!){getGroup(groupId:$g){first:events(size:1){id group{id}} second:events(page:1,size:1){id} empty:events(page:2,size:1){id}}}\",\n  \"variables\": {\n    \"g\": \"{{lab6Group}}\"\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "for (const k of [\"lab6Group\"]) {",
+              " if (!pm.variables.get(k)) { pm.execution.skipRequest(); break; }",
+              "}"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"12 Page through nested events\",function(){",
+              "const body=pm.response.json(),d=body.data;",
+              "const eq=(a,b)=>pm.expect(a).to.eql(b);",
+              "const get=k=>pm.variables.get('lab6'+k);",
+              "const save=(k,v)=>{pm.expect(v).to.be.a('string').and.not.empty;pm.variables.set('lab6'+k,v)};",
+              "const has=(list,key)=>list.some(x=>x.id===get(key));",
+              "pm.expect(pm.response.code).to.be.oneOf([200]);",
+              "eq(body.errors||[],[]);pm.expect(d).to.be.an(\"object\");",
+              "eq(d.getGroup.first,[{id:get('Event'),group:{id:get('Group')}}]);eq(d.getGroup.second,[{id:get('Other')}]);eq(d.getGroup.empty,[])",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "13 Reject page -1 size 10",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8080/graphql",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"query($g:ID!){getGroup(groupId:$g){events(page:-1,size:10){id}}}\",\n  \"variables\": {\n    \"g\": \"{{lab6Group}}\"\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "for (const k of [\"lab6Group\"]) {",
+              " if (!pm.variables.get(k)) { pm.execution.skipRequest(); break; }",
+              "}"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"13 Reject page -1 size 10\",function(){",
+              "const body=pm.response.json(),d=body.data;",
+              "const eq=(a,b)=>pm.expect(a).to.eql(b);",
+              "const get=k=>pm.variables.get('lab6'+k);",
+              "const save=(k,v)=>{pm.expect(v).to.be.a('string').and.not.empty;pm.variables.set('lab6'+k,v)};",
+              "const has=(list,key)=>list.some(x=>x.id===get(key));",
+              "pm.expect(pm.response.code).to.be.oneOf([200]);",
+              "eq(body.errors.length,1);",
+              "const e=body.errors[0]; eq(e.extensions.classification,'BAD_REQUEST');",
+              "pm.expect(e.message).to.be.a('string').and.not.empty;",
+              "pm.expect(JSON.stringify(e)).not.to.match(/stacktrace|org[.]springframework|java[.]lang|jdbc:|de[.]fhdo/i);",
+              "eq(e.path,'getGroup.events'.split('.'));",
+              "eq(d.getGroup,null)",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "14 Reject page 0 size 0",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8080/graphql",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"query($g:ID!){getGroup(groupId:$g){events(page:0,size:0){id}}}\",\n  \"variables\": {\n    \"g\": \"{{lab6Group}}\"\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "for (const k of [\"lab6Group\"]) {",
+              " if (!pm.variables.get(k)) { pm.execution.skipRequest(); break; }",
+              "}"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"14 Reject page 0 size 0\",function(){",
+              "const body=pm.response.json(),d=body.data;",
+              "const eq=(a,b)=>pm.expect(a).to.eql(b);",
+              "const get=k=>pm.variables.get('lab6'+k);",
+              "const save=(k,v)=>{pm.expect(v).to.be.a('string').and.not.empty;pm.variables.set('lab6'+k,v)};",
+              "const has=(list,key)=>list.some(x=>x.id===get(key));",
+              "pm.expect(pm.response.code).to.be.oneOf([200]);",
+              "eq(body.errors.length,1);",
+              "const e=body.errors[0]; eq(e.extensions.classification,'BAD_REQUEST');",
+              "pm.expect(e.message).to.be.a('string').and.not.empty;",
+              "pm.expect(JSON.stringify(e)).not.to.match(/stacktrace|org[.]springframework|java[.]lang|jdbc:|de[.]fhdo/i);",
+              "eq(e.path,'getGroup.events'.split('.'));",
+              "eq(d.getGroup,null)",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "15 Reject page 0 size 51",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8080/graphql",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"query($g:ID!){getGroup(groupId:$g){events(page:0,size:51){id}}}\",\n  \"variables\": {\n    \"g\": \"{{lab6Group}}\"\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "for (const k of [\"lab6Group\"]) {",
+              " if (!pm.variables.get(k)) { pm.execution.skipRequest(); break; }",
+              "}"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"15 Reject page 0 size 51\",function(){",
+              "const body=pm.response.json(),d=body.data;",
+              "const eq=(a,b)=>pm.expect(a).to.eql(b);",
+              "const get=k=>pm.variables.get('lab6'+k);",
+              "const save=(k,v)=>{pm.expect(v).to.be.a('string').and.not.empty;pm.variables.set('lab6'+k,v)};",
+              "const has=(list,key)=>list.some(x=>x.id===get(key));",
+              "pm.expect(pm.response.code).to.be.oneOf([200]);",
+              "eq(body.errors.length,1);",
+              "const e=body.errors[0]; eq(e.extensions.classification,'BAD_REQUEST');",
+              "pm.expect(e.message).to.be.a('string').and.not.empty;",
+              "pm.expect(JSON.stringify(e)).not.to.match(/stacktrace|org[.]springframework|java[.]lang|jdbc:|de[.]fhdo/i);",
+              "eq(e.path,'getGroup.events'.split('.'));",
+              "eq(d.getGroup,null)",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "16 Reject page 2147483647 size 50",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8080/graphql",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"query($g:ID!){getGroup(groupId:$g){events(page:2147483647,size:50){id}}}\",\n  \"variables\": {\n    \"g\": \"{{lab6Group}}\"\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "for (const k of [\"lab6Group\"]) {",
+              " if (!pm.variables.get(k)) { pm.execution.skipRequest(); break; }",
+              "}"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"16 Reject page 2147483647 size 50\",function(){",
+              "const body=pm.response.json(),d=body.data;",
+              "const eq=(a,b)=>pm.expect(a).to.eql(b);",
+              "const get=k=>pm.variables.get('lab6'+k);",
+              "const save=(k,v)=>{pm.expect(v).to.be.a('string').and.not.empty;pm.variables.set('lab6'+k,v)};",
+              "const has=(list,key)=>list.some(x=>x.id===get(key));",
+              "pm.expect(pm.response.code).to.be.oneOf([200]);",
+              "eq(body.errors.length,1);",
+              "const e=body.errors[0]; eq(e.extensions.classification,'BAD_REQUEST');",
+              "pm.expect(e.message).to.be.a('string').and.not.empty;",
+              "pm.expect(JSON.stringify(e)).not.to.match(/stacktrace|org[.]springframework|java[.]lang|jdbc:|de[.]fhdo/i);",
+              "eq(e.path,'getGroup.events'.split('.'));",
+              "eq(d.getGroup,null)",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "17 Invalid UUID for event lookup",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8080/graphql",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"query($e:ID!){getEvent(eventId:$e){id}}\",\n  \"variables\": {\n    \"e\": \"abc\"\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"17 Invalid UUID for event lookup\",function(){",
+              "const body=pm.response.json(),d=body.data;",
+              "const eq=(a,b)=>pm.expect(a).to.eql(b);",
+              "const get=k=>pm.variables.get('lab6'+k);",
+              "const save=(k,v)=>{pm.expect(v).to.be.a('string').and.not.empty;pm.variables.set('lab6'+k,v)};",
+              "const has=(list,key)=>list.some(x=>x.id===get(key));",
+              "pm.expect(pm.response.code).to.be.oneOf([200]);",
+              "eq(body.errors.length,1);",
+              "const e=body.errors[0]; eq(e.extensions.classification,'BAD_REQUEST');",
+              "pm.expect(e.message).to.be.a('string').and.not.empty;",
+              "pm.expect(JSON.stringify(e)).not.to.match(/stacktrace|org[.]springframework|java[.]lang|jdbc:|de[.]fhdo/i);",
+              "eq(e.path,'getEvent'.split('.'));",
+              "eq(e.message,'Invalid argument value or format');eq(d.getEvent,null)",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "18 Invalid UUID for group lookup",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8080/graphql",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"query($g:ID!){getGroup(groupId:$g){id}}\",\n  \"variables\": {\n    \"g\": \"abc\"\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"18 Invalid UUID for group lookup\",function(){",
+              "const body=pm.response.json(),d=body.data;",
+              "const eq=(a,b)=>pm.expect(a).to.eql(b);",
+              "const get=k=>pm.variables.get('lab6'+k);",
+              "const save=(k,v)=>{pm.expect(v).to.be.a('string').and.not.empty;pm.variables.set('lab6'+k,v)};",
+              "const has=(list,key)=>list.some(x=>x.id===get(key));",
+              "pm.expect(pm.response.code).to.be.oneOf([200]);",
+              "eq(body.errors.length,1);",
+              "const e=body.errors[0]; eq(e.extensions.classification,'BAD_REQUEST');",
+              "pm.expect(e.message).to.be.a('string').and.not.empty;",
+              "pm.expect(JSON.stringify(e)).not.to.match(/stacktrace|org[.]springframework|java[.]lang|jdbc:|de[.]fhdo/i);",
+              "eq(e.path,'getGroup'.split('.'));",
+              "eq(e.message,'Invalid argument value or format');eq(d.getGroup,null)",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "19 Invalid UUID for event update",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8080/graphql",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"mutation($e:ID!,$i:EventInput!){updateEvent(eventId:$e,input:$i){id title groupId status location startDate endDate}}\",\n  \"variables\": {\n    \"e\": \"abc\",\n    \"i\": {\n      \"title\": \"Alpha\",\n      \"startDate\": \"{{lab6Start}}\",\n      \"endDate\": \"{{lab6End}}\"\n    }\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "for (const k of [\"lab6Start\",\"lab6End\"]) {",
+              " if (!pm.variables.get(k)) { pm.execution.skipRequest(); break; }",
+              "}"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"19 Invalid UUID for event update\",function(){",
+              "const body=pm.response.json(),d=body.data;",
+              "const eq=(a,b)=>pm.expect(a).to.eql(b);",
+              "const get=k=>pm.variables.get('lab6'+k);",
+              "const save=(k,v)=>{pm.expect(v).to.be.a('string').and.not.empty;pm.variables.set('lab6'+k,v)};",
+              "const has=(list,key)=>list.some(x=>x.id===get(key));",
+              "pm.expect(pm.response.code).to.be.oneOf([200]);",
+              "eq(body.errors.length,1);",
+              "const e=body.errors[0]; eq(e.extensions.classification,'BAD_REQUEST');",
+              "pm.expect(e.message).to.be.a('string').and.not.empty;",
+              "pm.expect(JSON.stringify(e)).not.to.match(/stacktrace|org[.]springframework|java[.]lang|jdbc:|de[.]fhdo/i);",
+              "eq(e.path,'updateEvent'.split('.'));",
+              "eq(e.message,'Invalid argument value or format');eq(d.updateEvent,null)",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "20 Invalid UUID for group update",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8080/graphql",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"mutation($g:ID!,$i:GroupInput!){updateGroup(groupId:$g,input:$i){id name description createdAt events{id groupId}}}\",\n  \"variables\": {\n    \"g\": \"abc\",\n    \"i\": {\n      \"name\": \"Test\"\n    }\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"20 Invalid UUID for group update\",function(){",
+              "const body=pm.response.json(),d=body.data;",
+              "const eq=(a,b)=>pm.expect(a).to.eql(b);",
+              "const get=k=>pm.variables.get('lab6'+k);",
+              "const save=(k,v)=>{pm.expect(v).to.be.a('string').and.not.empty;pm.variables.set('lab6'+k,v)};",
+              "const has=(list,key)=>list.some(x=>x.id===get(key));",
+              "pm.expect(pm.response.code).to.be.oneOf([200]);",
+              "eq(body.errors.length,1);",
+              "const e=body.errors[0]; eq(e.extensions.classification,'BAD_REQUEST');",
+              "pm.expect(e.message).to.be.a('string').and.not.empty;",
+              "pm.expect(JSON.stringify(e)).not.to.match(/stacktrace|org[.]springframework|java[.]lang|jdbc:|de[.]fhdo/i);",
+              "eq(e.path,'updateGroup'.split('.'));",
+              "eq(e.message,'Invalid argument value or format');eq(d.updateGroup,null)",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "21 Invalid UUID for event creation",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8080/graphql",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"mutation($g:ID!,$i:EventInput!){createEvent(groupId:$g,input:$i){id title groupId status startDate endDate group{id}}}\",\n  \"variables\": {\n    \"g\": \"abc\",\n    \"i\": {\n      \"title\": \"Alpha\",\n      \"startDate\": \"{{lab6Start}}\",\n      \"endDate\": \"{{lab6End}}\"\n    }\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "for (const k of [\"lab6Start\",\"lab6End\"]) {",
+              " if (!pm.variables.get(k)) { pm.execution.skipRequest(); break; }",
+              "}"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"21 Invalid UUID for event creation\",function(){",
+              "const body=pm.response.json(),d=body.data;",
+              "const eq=(a,b)=>pm.expect(a).to.eql(b);",
+              "const get=k=>pm.variables.get('lab6'+k);",
+              "const save=(k,v)=>{pm.expect(v).to.be.a('string').and.not.empty;pm.variables.set('lab6'+k,v)};",
+              "const has=(list,key)=>list.some(x=>x.id===get(key));",
+              "pm.expect(pm.response.code).to.be.oneOf([200]);",
+              "eq(body.errors.length,1);",
+              "const e=body.errors[0]; eq(e.extensions.classification,'BAD_REQUEST');",
+              "pm.expect(e.message).to.be.a('string').and.not.empty;",
+              "pm.expect(JSON.stringify(e)).not.to.match(/stacktrace|org[.]springframework|java[.]lang|jdbc:|de[.]fhdo/i);",
+              "eq(e.path,'createEvent'.split('.'));",
+              "eq(e.message,'Invalid argument value or format');eq(d.createEvent,null)",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "22 Invalid UUID for cancellation",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8080/graphql",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"mutation($e:ID!){cancelEvent(eventId:$e){id title status groupId}}\",\n  \"variables\": {\n    \"e\": \"abc\"\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"22 Invalid UUID for cancellation\",function(){",
+              "const body=pm.response.json(),d=body.data;",
+              "const eq=(a,b)=>pm.expect(a).to.eql(b);",
+              "const get=k=>pm.variables.get('lab6'+k);",
+              "const save=(k,v)=>{pm.expect(v).to.be.a('string').and.not.empty;pm.variables.set('lab6'+k,v)};",
+              "const has=(list,key)=>list.some(x=>x.id===get(key));",
+              "pm.expect(pm.response.code).to.be.oneOf([200]);",
+              "eq(body.errors.length,1);",
+              "const e=body.errors[0]; eq(e.extensions.classification,'BAD_REQUEST');",
+              "pm.expect(e.message).to.be.a('string').and.not.empty;",
+              "pm.expect(JSON.stringify(e)).not.to.match(/stacktrace|org[.]springframework|java[.]lang|jdbc:|de[.]fhdo/i);",
+              "eq(e.path,'cancelEvent'.split('.'));",
+              "eq(e.message,'Invalid argument value or format');eq(d.cancelEvent,null)",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "23 Missing group",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8080/graphql",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"query($g:ID!){getGroup(groupId:$g){id}}\",\n  \"variables\": {\n    \"g\": \"00000000-0000-0000-0000-000000000000\"\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"23 Missing group\",function(){",
+              "const body=pm.response.json(),d=body.data;",
+              "const eq=(a,b)=>pm.expect(a).to.eql(b);",
+              "const get=k=>pm.variables.get('lab6'+k);",
+              "const save=(k,v)=>{pm.expect(v).to.be.a('string').and.not.empty;pm.variables.set('lab6'+k,v)};",
+              "const has=(list,key)=>list.some(x=>x.id===get(key));",
+              "pm.expect(pm.response.code).to.be.oneOf([200]);",
+              "eq(body.errors.length,1);",
+              "const e=body.errors[0]; eq(e.extensions.classification,'NOT_FOUND');",
+              "pm.expect(e.message).to.be.a('string').and.not.empty;",
+              "pm.expect(JSON.stringify(e)).not.to.match(/stacktrace|org[.]springframework|java[.]lang|jdbc:|de[.]fhdo/i);",
+              "eq(e.path,'getGroup'.split('.'));",
+              "eq(d.getGroup,null)",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "24 Return valid data beside missing event",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8080/graphql",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"query($g:ID!,$e:ID!){bad:getEvent(eventId:$e){id} good:getGroup(groupId:$g){id}}\",\n  \"variables\": {\n    \"g\": \"{{lab6Group}}\",\n    \"e\": \"00000000-0000-0000-0000-000000000000\"\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "for (const k of [\"lab6Group\"]) {",
+              " if (!pm.variables.get(k)) { pm.execution.skipRequest(); break; }",
+              "}"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"24 Return valid data beside missing event\",function(){",
+              "const body=pm.response.json(),d=body.data;",
+              "const eq=(a,b)=>pm.expect(a).to.eql(b);",
+              "const get=k=>pm.variables.get('lab6'+k);",
+              "const save=(k,v)=>{pm.expect(v).to.be.a('string').and.not.empty;pm.variables.set('lab6'+k,v)};",
+              "const has=(list,key)=>list.some(x=>x.id===get(key));",
+              "pm.expect(pm.response.code).to.be.oneOf([200]);",
+              "eq(body.errors.length,1);",
+              "const e=body.errors[0]; eq(e.extensions.classification,'NOT_FOUND');",
+              "pm.expect(e.message).to.be.a('string').and.not.empty;",
+              "pm.expect(JSON.stringify(e)).not.to.match(/stacktrace|org[.]springframework|java[.]lang|jdbc:|de[.]fhdo/i);",
+              "eq(e.path,'bad'.split('.'));",
+              "eq(d.bad,null);eq(d.good.id,get('Group'))",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "25 Reject blank name",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8080/graphql",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"mutation($g:ID!,$i:GroupInput!){updateGroup(groupId:$g,input:$i){id name description createdAt events{id groupId}}}\",\n  \"variables\": {\n    \"g\": \"{{lab6Group}}\",\n    \"i\": {\n      \"name\": \"  \"\n    }\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "for (const k of [\"lab6Group\"]) {",
+              " if (!pm.variables.get(k)) { pm.execution.skipRequest(); break; }",
+              "}"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"25 Reject blank name\",function(){",
+              "const body=pm.response.json(),d=body.data;",
+              "const eq=(a,b)=>pm.expect(a).to.eql(b);",
+              "const get=k=>pm.variables.get('lab6'+k);",
+              "const save=(k,v)=>{pm.expect(v).to.be.a('string').and.not.empty;pm.variables.set('lab6'+k,v)};",
+              "const has=(list,key)=>list.some(x=>x.id===get(key));",
+              "pm.expect(pm.response.code).to.be.oneOf([200]);",
+              "eq(body.errors.length,1);",
+              "const e=body.errors[0]; eq(e.extensions.classification,'BAD_REQUEST');",
+              "pm.expect(e.message).to.be.a('string').and.not.empty;",
+              "pm.expect(JSON.stringify(e)).not.to.match(/stacktrace|org[.]springframework|java[.]lang|jdbc:|de[.]fhdo/i);",
+              "eq(e.path,'updateGroup'.split('.'));",
+              "eq(d.updateGroup,null)",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "26 Reject 151 character name",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8080/graphql",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"mutation($g:ID!,$i:GroupInput!){updateGroup(groupId:$g,input:$i){id name description createdAt events{id groupId}}}\",\n  \"variables\": {\n    \"g\": \"{{lab6Group}}\",\n    \"i\": {\n      \"name\": \"NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN\"\n    }\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "for (const k of [\"lab6Group\"]) {",
+              " if (!pm.variables.get(k)) { pm.execution.skipRequest(); break; }",
+              "}"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"26 Reject 151 character name\",function(){",
+              "const body=pm.response.json(),d=body.data;",
+              "const eq=(a,b)=>pm.expect(a).to.eql(b);",
+              "const get=k=>pm.variables.get('lab6'+k);",
+              "const save=(k,v)=>{pm.expect(v).to.be.a('string').and.not.empty;pm.variables.set('lab6'+k,v)};",
+              "const has=(list,key)=>list.some(x=>x.id===get(key));",
+              "pm.expect(pm.response.code).to.be.oneOf([200]);",
+              "eq(body.errors.length,1);",
+              "const e=body.errors[0]; eq(e.extensions.classification,'BAD_REQUEST');",
+              "pm.expect(e.message).to.be.a('string').and.not.empty;",
+              "pm.expect(JSON.stringify(e)).not.to.match(/stacktrace|org[.]springframework|java[.]lang|jdbc:|de[.]fhdo/i);",
+              "eq(e.path,'updateGroup'.split('.'));",
+              "eq(d.updateGroup,null)",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "27 Reject long description",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8080/graphql",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"mutation($g:ID!,$i:GroupInput!){updateGroup(groupId:$g,input:$i){id name description createdAt events{id groupId}}}\",\n  \"variables\": {\n    \"g\": \"{{lab6Group}}\",\n    \"i\": {\n      \"name\": \"Test\",\n      \"description\": \"DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD\"\n    }\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "for (const k of [\"lab6Group\"]) {",
+              " if (!pm.variables.get(k)) { pm.execution.skipRequest(); break; }",
+              "}"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"27 Reject long description\",function(){",
+              "const body=pm.response.json(),d=body.data;",
+              "const eq=(a,b)=>pm.expect(a).to.eql(b);",
+              "const get=k=>pm.variables.get('lab6'+k);",
+              "const save=(k,v)=>{pm.expect(v).to.be.a('string').and.not.empty;pm.variables.set('lab6'+k,v)};",
+              "const has=(list,key)=>list.some(x=>x.id===get(key));",
+              "pm.expect(pm.response.code).to.be.oneOf([200]);",
+              "eq(body.errors.length,1);",
+              "const e=body.errors[0]; eq(e.extensions.classification,'BAD_REQUEST');",
+              "pm.expect(e.message).to.be.a('string').and.not.empty;",
+              "pm.expect(JSON.stringify(e)).not.to.match(/stacktrace|org[.]springframework|java[.]lang|jdbc:|de[.]fhdo/i);",
+              "eq(e.path,'updateGroup'.split('.'));",
+              "eq(d.updateGroup,null)",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "28 Reject missing group name",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8080/graphql",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"mutation($i:GroupInput!){createGroup(input:$i){id name createdAt events{id}}}\",\n  \"variables\": {\n    \"i\": {}\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"28 Reject missing group name\",function(){",
+              "const body=pm.response.json(),d=body.data;",
+              "const eq=(a,b)=>pm.expect(a).to.eql(b);",
+              "const get=k=>pm.variables.get('lab6'+k);",
+              "const save=(k,v)=>{pm.expect(v).to.be.a('string').and.not.empty;pm.variables.set('lab6'+k,v)};",
+              "const has=(list,key)=>list.some(x=>x.id===get(key));",
+              "pm.expect(pm.response.code).to.be.oneOf([200,400]);",
+              "eq(body.errors.length,1);",
+              "const e=body.errors[0]; eq(e.extensions.classification,'ValidationError');",
+              "pm.expect(e.message).to.be.a('string').and.not.empty;",
+              "pm.expect(JSON.stringify(e)).not.to.match(/stacktrace|org[.]springframework|java[.]lang|jdbc:|de[.]fhdo/i);",
+              "",
+              "pm.expect(d==null).to.eql(true)",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "29 Reject blank title",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8080/graphql",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"mutation($e:ID!,$i:EventInput!){updateEvent(eventId:$e,input:$i){id title groupId status location startDate endDate}}\",\n  \"variables\": {\n    \"e\": \"{{lab6Event}}\",\n    \"i\": {\n      \"title\": \" \"\n    }\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "for (const k of [\"lab6Event\"]) {",
+              " if (!pm.variables.get(k)) { pm.execution.skipRequest(); break; }",
+              "}"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"29 Reject blank title\",function(){",
+              "const body=pm.response.json(),d=body.data;",
+              "const eq=(a,b)=>pm.expect(a).to.eql(b);",
+              "const get=k=>pm.variables.get('lab6'+k);",
+              "const save=(k,v)=>{pm.expect(v).to.be.a('string').and.not.empty;pm.variables.set('lab6'+k,v)};",
+              "const has=(list,key)=>list.some(x=>x.id===get(key));",
+              "pm.expect(pm.response.code).to.be.oneOf([200]);",
+              "eq(body.errors.length,1);",
+              "const e=body.errors[0]; eq(e.extensions.classification,'BAD_REQUEST');",
+              "pm.expect(e.message).to.be.a('string').and.not.empty;",
+              "pm.expect(JSON.stringify(e)).not.to.match(/stacktrace|org[.]springframework|java[.]lang|jdbc:|de[.]fhdo/i);",
+              "eq(e.path,'updateEvent'.split('.'));",
+              "eq(d.updateEvent,null)",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "30 Reject 161 character title",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8080/graphql",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"mutation($e:ID!,$i:EventInput!){updateEvent(eventId:$e,input:$i){id title groupId status location startDate endDate}}\",\n  \"variables\": {\n    \"e\": \"{{lab6Event}}\",\n    \"i\": {\n      \"title\": \"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT\"\n    }\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "for (const k of [\"lab6Event\"]) {",
+              " if (!pm.variables.get(k)) { pm.execution.skipRequest(); break; }",
+              "}"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"30 Reject 161 character title\",function(){",
+              "const body=pm.response.json(),d=body.data;",
+              "const eq=(a,b)=>pm.expect(a).to.eql(b);",
+              "const get=k=>pm.variables.get('lab6'+k);",
+              "const save=(k,v)=>{pm.expect(v).to.be.a('string').and.not.empty;pm.variables.set('lab6'+k,v)};",
+              "const has=(list,key)=>list.some(x=>x.id===get(key));",
+              "pm.expect(pm.response.code).to.be.oneOf([200]);",
+              "eq(body.errors.length,1);",
+              "const e=body.errors[0]; eq(e.extensions.classification,'BAD_REQUEST');",
+              "pm.expect(e.message).to.be.a('string').and.not.empty;",
+              "pm.expect(JSON.stringify(e)).not.to.match(/stacktrace|org[.]springframework|java[.]lang|jdbc:|de[.]fhdo/i);",
+              "eq(e.path,'updateEvent'.split('.'));",
+              "eq(d.updateEvent,null)",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "31 Reject long location",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8080/graphql",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"mutation($e:ID!,$i:EventInput!){updateEvent(eventId:$e,input:$i){id title groupId status location startDate endDate}}\",\n  \"variables\": {\n    \"e\": \"{{lab6Event}}\",\n    \"i\": {\n      \"title\": \"Test\",\n      \"location\": \"LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL\"\n    }\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "for (const k of [\"lab6Event\"]) {",
+              " if (!pm.variables.get(k)) { pm.execution.skipRequest(); break; }",
+              "}"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"31 Reject long location\",function(){",
+              "const body=pm.response.json(),d=body.data;",
+              "const eq=(a,b)=>pm.expect(a).to.eql(b);",
+              "const get=k=>pm.variables.get('lab6'+k);",
+              "const save=(k,v)=>{pm.expect(v).to.be.a('string').and.not.empty;pm.variables.set('lab6'+k,v)};",
+              "const has=(list,key)=>list.some(x=>x.id===get(key));",
+              "pm.expect(pm.response.code).to.be.oneOf([200]);",
+              "eq(body.errors.length,1);",
+              "const e=body.errors[0]; eq(e.extensions.classification,'BAD_REQUEST');",
+              "pm.expect(e.message).to.be.a('string').and.not.empty;",
+              "pm.expect(JSON.stringify(e)).not.to.match(/stacktrace|org[.]springframework|java[.]lang|jdbc:|de[.]fhdo/i);",
+              "eq(e.path,'updateEvent'.split('.'));",
+              "eq(d.updateEvent,null)",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "32 Reject reversed dates",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8080/graphql",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"mutation($e:ID!,$i:EventInput!){updateEvent(eventId:$e,input:$i){id title groupId status location startDate endDate}}\",\n  \"variables\": {\n    \"e\": \"{{lab6Event}}\",\n    \"i\": {\n      \"title\": \"Test\",\n      \"startDate\": \"{{lab6End}}\",\n      \"endDate\": \"{{lab6Start}}\"\n    }\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "for (const k of [\"lab6Event\",\"lab6End\",\"lab6Start\"]) {",
+              " if (!pm.variables.get(k)) { pm.execution.skipRequest(); break; }",
+              "}"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"32 Reject reversed dates\",function(){",
+              "const body=pm.response.json(),d=body.data;",
+              "const eq=(a,b)=>pm.expect(a).to.eql(b);",
+              "const get=k=>pm.variables.get('lab6'+k);",
+              "const save=(k,v)=>{pm.expect(v).to.be.a('string').and.not.empty;pm.variables.set('lab6'+k,v)};",
+              "const has=(list,key)=>list.some(x=>x.id===get(key));",
+              "pm.expect(pm.response.code).to.be.oneOf([200]);",
+              "eq(body.errors.length,1);",
+              "const e=body.errors[0]; eq(e.extensions.classification,'BAD_REQUEST');",
+              "pm.expect(e.message).to.be.a('string').and.not.empty;",
+              "pm.expect(JSON.stringify(e)).not.to.match(/stacktrace|org[.]springframework|java[.]lang|jdbc:|de[.]fhdo/i);",
+              "eq(e.path,'updateEvent'.split('.'));",
+              "eq(d.updateEvent,null)",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "33 Reject missing end date",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8080/graphql",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"mutation($e:ID!,$i:EventInput!){updateEvent(eventId:$e,input:$i){id title groupId status location startDate endDate}}\",\n  \"variables\": {\n    \"e\": \"{{lab6Event}}\",\n    \"i\": {\n      \"title\": \"Test\",\n      \"startDate\": \"{{lab6Start}}\"\n    }\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "for (const k of [\"lab6Event\",\"lab6Start\"]) {",
+              " if (!pm.variables.get(k)) { pm.execution.skipRequest(); break; }",
+              "}"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"33 Reject missing end date\",function(){",
+              "const body=pm.response.json(),d=body.data;",
+              "const eq=(a,b)=>pm.expect(a).to.eql(b);",
+              "const get=k=>pm.variables.get('lab6'+k);",
+              "const save=(k,v)=>{pm.expect(v).to.be.a('string').and.not.empty;pm.variables.set('lab6'+k,v)};",
+              "const has=(list,key)=>list.some(x=>x.id===get(key));",
+              "pm.expect(pm.response.code).to.be.oneOf([200]);",
+              "eq(body.errors.length,1);",
+              "const e=body.errors[0]; eq(e.extensions.classification,'BAD_REQUEST');",
+              "pm.expect(e.message).to.be.a('string').and.not.empty;",
+              "pm.expect(JSON.stringify(e)).not.to.match(/stacktrace|org[.]springframework|java[.]lang|jdbc:|de[.]fhdo/i);",
+              "eq(e.path,'updateEvent'.split('.'));",
+              "eq(d.updateEvent,null)",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "34 Reject direct status edit",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8080/graphql",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"mutation($e:ID!,$i:EventInput!){updateEvent(eventId:$e,input:$i){id title groupId status location startDate endDate}}\",\n  \"variables\": {\n    \"e\": \"{{lab6Event}}\",\n    \"i\": {\n      \"title\": \"Test\",\n      \"status\": \"CANCELLED\"\n    }\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "for (const k of [\"lab6Event\"]) {",
+              " if (!pm.variables.get(k)) { pm.execution.skipRequest(); break; }",
+              "}"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"34 Reject direct status edit\",function(){",
+              "const body=pm.response.json(),d=body.data;",
+              "const eq=(a,b)=>pm.expect(a).to.eql(b);",
+              "const get=k=>pm.variables.get('lab6'+k);",
+              "const save=(k,v)=>{pm.expect(v).to.be.a('string').and.not.empty;pm.variables.set('lab6'+k,v)};",
+              "const has=(list,key)=>list.some(x=>x.id===get(key));",
+              "pm.expect(pm.response.code).to.be.oneOf([200,400]);",
+              "eq(body.errors.length,1);",
+              "const e=body.errors[0]; eq(e.extensions.classification,'ValidationError');",
+              "pm.expect(e.message).to.be.a('string').and.not.empty;",
+              "pm.expect(JSON.stringify(e)).not.to.match(/stacktrace|org[.]springframework|java[.]lang|jdbc:|de[.]fhdo/i);",
+              "",
+              "pm.expect(d==null).to.eql(true)",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "35 Verify rejected changes did not persist",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8080/graphql",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"query($e:ID!){getEvent(eventId:$e){title location status group{name description}}}\",\n  \"variables\": {\n    \"e\": \"{{lab6Event}}\"\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "for (const k of [\"lab6Event\"]) {",
+              " if (!pm.variables.get(k)) { pm.execution.skipRequest(); break; }",
+              "}"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"35 Verify rejected changes did not persist\",function(){",
+              "const body=pm.response.json(),d=body.data;",
+              "const eq=(a,b)=>pm.expect(a).to.eql(b);",
+              "const get=k=>pm.variables.get('lab6'+k);",
+              "const save=(k,v)=>{pm.expect(v).to.be.a('string').and.not.empty;pm.variables.set('lab6'+k,v)};",
+              "const has=(list,key)=>list.some(x=>x.id===get(key));",
+              "pm.expect(pm.response.code).to.be.oneOf([200]);",
+              "eq(body.errors||[],[]);pm.expect(d).to.be.an(\"object\");",
+              "eq(d.getEvent,{title:'Beta',location:'Room 201',status:'ACTIVE',group:{name:'Updated '+get('Run'),description:null}})",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "36 Cancel event",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8080/graphql",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"mutation($e:ID!){cancelEvent(eventId:$e){id title status groupId}}\",\n  \"variables\": {\n    \"e\": \"{{lab6Event}}\"\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "for (const k of [\"lab6Event\"]) {",
+              " if (!pm.variables.get(k)) { pm.execution.skipRequest(); break; }",
+              "}"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"36 Cancel event\",function(){",
+              "const body=pm.response.json(),d=body.data;",
+              "const eq=(a,b)=>pm.expect(a).to.eql(b);",
+              "const get=k=>pm.variables.get('lab6'+k);",
+              "const save=(k,v)=>{pm.expect(v).to.be.a('string').and.not.empty;pm.variables.set('lab6'+k,v)};",
+              "const has=(list,key)=>list.some(x=>x.id===get(key));",
+              "pm.expect(pm.response.code).to.be.oneOf([200]);",
+              "eq(body.errors||[],[]);pm.expect(d).to.be.an(\"object\");",
+              "eq(d.cancelEvent,{id:get('Event'),title:'Beta',status:'CANCELLED',groupId:get('Group')})",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "37 Repeat cancellation",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8080/graphql",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"mutation($e:ID!){cancelEvent(eventId:$e){id title status groupId}}\",\n  \"variables\": {\n    \"e\": \"{{lab6Event}}\"\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "for (const k of [\"lab6Event\"]) {",
+              " if (!pm.variables.get(k)) { pm.execution.skipRequest(); break; }",
+              "}"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"37 Repeat cancellation\",function(){",
+              "const body=pm.response.json(),d=body.data;",
+              "const eq=(a,b)=>pm.expect(a).to.eql(b);",
+              "const get=k=>pm.variables.get('lab6'+k);",
+              "const save=(k,v)=>{pm.expect(v).to.be.a('string').and.not.empty;pm.variables.set('lab6'+k,v)};",
+              "const has=(list,key)=>list.some(x=>x.id===get(key));",
+              "pm.expect(pm.response.code).to.be.oneOf([200]);",
+              "eq(body.errors||[],[]);pm.expect(d).to.be.an(\"object\");",
+              "eq(d.cancelEvent,{id:get('Event'),title:'Beta',status:'CANCELLED',groupId:get('Group')})",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "38 Reject editing cancelled event",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8080/graphql",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"mutation($e:ID!,$i:EventInput!){updateEvent(eventId:$e,input:$i){id title groupId status location startDate endDate}}\",\n  \"variables\": {\n    \"e\": \"{{lab6Event}}\",\n    \"i\": {\n      \"title\": \"Alpha\",\n      \"startDate\": \"{{lab6Start}}\",\n      \"endDate\": \"{{lab6End}}\"\n    }\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "for (const k of [\"lab6Event\",\"lab6Start\",\"lab6End\"]) {",
+              " if (!pm.variables.get(k)) { pm.execution.skipRequest(); break; }",
+              "}"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"38 Reject editing cancelled event\",function(){",
+              "const body=pm.response.json(),d=body.data;",
+              "const eq=(a,b)=>pm.expect(a).to.eql(b);",
+              "const get=k=>pm.variables.get('lab6'+k);",
+              "const save=(k,v)=>{pm.expect(v).to.be.a('string').and.not.empty;pm.variables.set('lab6'+k,v)};",
+              "const has=(list,key)=>list.some(x=>x.id===get(key));",
+              "pm.expect(pm.response.code).to.be.oneOf([200]);",
+              "eq(body.errors.length,1);",
+              "const e=body.errors[0]; eq(e.extensions.classification,'CONFLICT');",
+              "pm.expect(e.message).to.be.a('string').and.not.empty;",
+              "pm.expect(JSON.stringify(e)).not.to.match(/stacktrace|org[.]springframework|java[.]lang|jdbc:|de[.]fhdo/i);",
+              "eq(e.path,'updateEvent'.split('.'));",
+              "eq(d.updateEvent,null)",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "39 Verify final visibility",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8080/graphql",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"query($g:ID!){all:getEvents{id} soon:getEvents(upcoming:true){id} getGroup(groupId:$g){events{id title status}}}\",\n  \"variables\": {\n    \"g\": \"{{lab6Group}}\"\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "for (const k of [\"lab6Group\"]) {",
+              " if (!pm.variables.get(k)) { pm.execution.skipRequest(); break; }",
+              "}"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"39 Verify final visibility\",function(){",
+              "const body=pm.response.json(),d=body.data;",
+              "const eq=(a,b)=>pm.expect(a).to.eql(b);",
+              "const get=k=>pm.variables.get('lab6'+k);",
+              "const save=(k,v)=>{pm.expect(v).to.be.a('string').and.not.empty;pm.variables.set('lab6'+k,v)};",
+              "const has=(list,key)=>list.some(x=>x.id===get(key));",
+              "pm.expect(pm.response.code).to.be.oneOf([200]);",
+              "eq(body.errors||[],[]);pm.expect(d).to.be.an(\"object\");",
+              "eq(has(d.all,'Event'),true);eq(has(d.soon,'Event'),false);eq(d.getGroup.events,[{id:get('Event'),title:'Beta',status:'CANCELLED'},{id:get('Other'),title:'Zulu',status:'ACTIVE'}])",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
